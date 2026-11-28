@@ -302,6 +302,7 @@ footer a{color:inherit;text-underline-offset:3px}
  .advent-sticker span{font-size:1.15rem!important}.advent-sticker b{font-size:.68rem!important}.advent-sticker i{font-size:.82rem!important}
 }
 .stimme{margin:1.4em 0;padding:18px 20px;background:var(--white);border-left:4px solid var(--rose)}.stimme blockquote{margin:0;font-family:Georgia,serif;font-size:1.08rem;line-height:1.5;color:var(--ink)}.stimme figcaption{margin-top:10px;font-size:.85rem;color:var(--sub)}
+.kostprobe{margin:1.4em 0;padding:18px 20px;background:var(--white);border:1px solid var(--line)}.kostprobe iframe{width:100%;height:166px;border:0;display:block;margin-top:6px}
 /* Runde 2: Hero mobil kompakter, Button über der Falz */
 .vertrauen{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:.82rem;color:var(--sub)}
 .faq details{border-top:1px solid var(--line);padding:10px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
@@ -374,6 +375,13 @@ footer a{color:inherit;text-underline-offset:3px}
   <p>Beide Kurse starten am <strong>Dienstag, 9. Februar 2027</strong>: PMR um 18:00 Uhr (8 Termine à 90 Minuten, 150 €), QiGong um 19:30 Uhr (8 Termine à 75 Minuten, 145 €).</p>
   <p class="mini">Ort: Fitnessunion Osterode, An der Söse 11, 37520 Osterode am Harz. Präventionskurse nach § 20 SGB V, viele Krankenkassen bezuschussen die Teilnahme.</p>
   <div class="actions"><a class="btn" href="kurse/">Kursplatz sichern</a></div>
+  <div class="kostprobe" id="kostprobe">
+   <span class="eyebrow">Probier es aus</span>
+   <h3 style="margin:.2em 0 .3em">Eine kurze PMR-Übung mit mir</h3>
+   <p class="mini" style="margin-top:0">Setz dich bequem hin und hör einfach zu. So klingt es auch im Kurs.</p>
+   <button class="btn secondary" type="button" id="kostprobe-btn" data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/andrea-nielbock/sprache-0111/s-QpKzhN46Mhb&amp;color=%239a7570&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false">▶ Übung anhören</button>
+   <p class="mini" style="margin:8px 0 0">Beim Abspielen wird der Player von SoundCloud geladen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+  </div>
   <div class="faq">
    <details><summary>Ist das auch was für Anfänger?</summary><p>Ja. Du brauchst keine Vorkenntnisse und musst nicht sportlich sein. Ich leite jede Übung Schritt für Schritt an.</p></details>
    <details><summary>Wie bekomme ich den Zuschuss von der Krankenkasse?</summary><p>Die Kurse sind als Präventionskurse nach § 20 SGB V anerkannt. Nach dem Kurs bekommst du eine Teilnahmebescheinigung, die du bei deiner Krankenkasse einreichst. Die meisten Kassen setzen voraus, dass du an mindestens 80 % der Termine teilgenommen hast. Wie viel erstattet wird, ist je nach Kasse unterschiedlich. Frag am besten vorher kurz nach.</p></details>
@@ -673,6 +681,8 @@ footer a{color:inherit;text-underline-offset:3px}
  <h3>Audios und Video</h3>
  <p>Die Audio-Impulse und das Video werden zusammen mit dieser Website ausgeliefert (nicht über YouTube oder andere Plattformen) und starten nur, wenn du selbst auf „Abspielen“ tippst. Dabei werden keine zusätzlichen Daten an Dritte übermittelt.</p>
 
+ <h3>Hörprobe über SoundCloud</h3>
+ <p>Im Kursbereich kannst du eine PMR-Übung anhören. Der Player wird erst geladen, wenn du auf „Übung anhören“ tippst. Dann baut dein Browser eine Verbindung zu SoundCloud (SoundCloud Global Limited &amp; Co. KG, Berlin) auf, dabei werden unter anderem deine IP-Adresse übertragen und gegebenenfalls Cookies gesetzt. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Mehr dazu in der Datenschutzerklärung von SoundCloud: <a href="https://soundcloud.com/pages/privacy" rel="noopener" target="_blank">soundcloud.com/pages/privacy</a>.</p>
  <h3>Deine Rechte</h3>
  <p>Du hast jederzeit das Recht auf Auskunft über deine gespeicherten Daten, auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, der Verarbeitung zu widersprechen und eine erteilte Einwilligung zu widerrufen. Wende dich dazu einfach an die oben genannte Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.</p>
 
@@ -751,4 +761,7 @@ const GEDANKEN=[
  if(!document.body.classList.contains('vorschau'))
   document.querySelectorAll('[data-bis]').forEach(el=>{if(heute>new Date(el.dataset.bis+'T23:59:59')) el.remove();});
 })();
-</script></body></html>
+</script><script>
+document.getElementById('kostprobe-btn')?.addEventListener('click',function(){var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='autoplay';f.title='PMR-Übung mit Andrea';f.loading='lazy';this.replaceWith(f);});
+</script>
+</body></html>
