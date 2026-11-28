@@ -303,13 +303,15 @@ footer a{color:inherit;text-underline-offset:3px}
 }
 .stimme{margin:1.4em 0;padding:18px 20px;background:var(--white);border-left:4px solid var(--rose)}.stimme blockquote{margin:0;font-family:Georgia,serif;font-size:1.08rem;line-height:1.5;color:var(--ink)}.stimme figcaption{margin-top:10px;font-size:.85rem;color:var(--sub)}
 .kostprobe{margin:1.4em 0;padding:18px 20px;background:var(--white);border:1px solid var(--line)}.kostprobe iframe{width:100%;height:166px;border:0;display:block;margin-top:6px}
+.advent-band{display:none;margin:0;padding:9px 20px;background:#2f6b4f;color:#fff;font-size:.86rem;text-align:center}.advent-band a{color:#fff;font-weight:600}
+@media(max-width:819px){.advent-band{display:block}.hero .advent-sticker{display:none!important}.hero .photo{width:calc(100% - 40px)!important}}
 /* Runde 2: Hero mobil kompakter, Button über der Falz */
 .vertrauen{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:.82rem;color:var(--sub)}
 .faq details{border-top:1px solid var(--line);padding:10px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;color:var(--ink)}.faq details p{margin:.6em 0 0}
 @media(max-width:819px){
  .nav{gap:6px;padding:10px 0 8px}
- .hero .photo{max-height:none!important;aspect-ratio:4/3!important;width:calc(100% - 120px)!important;margin:16px auto 14px!important}
+ .hero .photo{max-height:none!important;aspect-ratio:4/3!important;width:calc(100% - 40px)!important;margin:16px auto 14px!important;max-height:230px!important}
  .hero .photo img{object-position:center 45%}
  .hero .advent-sticker{width:74px!important;padding:4px 4px 6px!important;top:18px!important;bottom:auto!important;left:-58px!important;right:auto!important;outline-offset:-5px!important}
  .hero .advent-sticker.hund{left:auto!important;right:-58px!important;top:56px!important}
@@ -326,6 +328,7 @@ footer a{color:inherit;text-underline-offset:3px}
 <header><div class="wrap nav"><a class="brand" href="#start"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch entspannt</small></span></a><nav aria-label="Hauptnavigation"><details class="nav-advent"><summary>Advent ▾</summary><div><a href="adventskalender/">🌿 Durchatmen im Advent</a><a href="adventsnapf/">🐾 Adventsnapf für dich und deinen Hund</a></div></details><a href="kurse/">Kurse 2027</a><a href="#firmen">Für Firmen</a><a href="#ernaehrung">Hund</a><a href="#kontakt">Kontakt</a></nav></div></header>
 
 <main id="start">
+<p class="advent-band" data-bis="2026-12-31">🎄 Adventskalender: <a href="adventskalender/">Durchatmen im Advent</a> · <a href="adventsnapf/">Für dich und deinen Hund</a></p>
 
 <!-- ===== Start ===== -->
 <div class="hero">
@@ -334,7 +337,7 @@ footer a{color:inherit;text-underline-offset:3px}
   <h1>Du darfst dir wichtig sein.</h1>
   <p class="lead">Ich bin Andrea. Seit 2010 begleite ich Menschen dabei, gut für sich zu sorgen: in Entspannungskursen in Osterode, bei Klangabenden in der Einhornhöhle und in der Futterberatung für deinen Hund.</p>
   <div class="actions"><a class="btn" href="kurse/">Kursplatz ab 9. Februar sichern</a><a class="btn secondary" href="#angebote">Alle Angebote ansehen</a></div>
-  <p class="vertrauen"><span>✓ Zertifiziert nach § 20 SGB V</span><span>✓ Krankenkassen zahlen mit</span><span>✓ Fitnessunion Osterode</span></p>
+  <p class="vertrauen"><span>✓ PMR &amp; QiGong, dienstags ab 9. Februar</span><span>✓ ab 145 €, viele Krankenkassen bezuschussen</span><span>✓ Zertifiziert nach § 20 SGB V</span></p>
  </div>
 </div>
 
@@ -342,12 +345,12 @@ footer a{color:inherit;text-underline-offset:3px}
 <section class="band" id="angebote"><div class="wrap">
  <span class="eyebrow">Meine Angebote</span>
  <h2>Was du bei mir buchen kannst.</h2>
- <p class="prose">Kurse, Hundeernährung und Klang. Such dir aus, was du gerade brauchst.</p>
+ <p class="prose">Für dich, für dein Team und für deinen Hund.</p>
  <div class="cards">
-  <article class="card"><figure class="photo"><img alt="Füße im Gras, dahinter das Meer unter blauem Himmel" src="img/auszeit-meer.jpg"/></figure><div class="body"><span class="eyebrow">01 · Kurse 2027</span><h3>Entspannungskurse in Osterode</h3><p>PMR und QiGong ab 9. Februar 2027, von vielen Krankenkassen bezuschusst.</p><a class="textlink" href="#balance">Kurse ansehen</a></div></article>
-  <article class="card"><figure class="photo"><img alt="Andreas Hund schaut aus dem Wohnmobil in den Sonnenuntergang mit Palmen" src="img/hund-sonnenuntergang.jpg"/></figure><div class="body"><span class="eyebrow">02 · Für deinen Hund</span><h3>Liebe geht auch durch den Napf</h3><p>Kostenlose Futterberatung und ein Gratis-E-Book zur artgerechten Ernährung.</p><a class="textlink" href="#ernaehrung">Zur Hundeernährung</a></div></article>
-  <article class="card"><figure class="photo"><img alt="Drei Gongs vor der Felswand der Einhornhöhle, davor Kerzen" src="img/hoehle-gongs.jpg"/></figure><div class="body"><span class="eyebrow">03 · Klang in der Höhle</span><h3>Klang &amp; Stille</h3><p>Klangmeditation mit Gong und Schalen tief in der Einhornhöhle.</p><a class="textlink" href="#klang">Die Einhornhöhle entdecken</a></div></article>
-  <article class="card"><figure class="photo"><img alt="Wohnmobil am Rand eines Lavendelfelds" src="img/unterwegs-camper.jpg"/></figure><div class="body"><span class="eyebrow">04 · Eigene Wege</span><h3>Zusammenarbeit &amp; Perspektiven</h3><p>Du überlegst, selbst unternehmerisch tätig zu werden? Hier erzähle ich, wie ich arbeite.</p><a class="textlink" href="zusammenarbeit.html">Mehr zur Zusammenarbeit</a></div></article>
+  <article class="card"><figure class="photo"><img alt="Andrea steht im Meer und breitet die Arme aus" src="img/offen-am-meer.jpg" style="object-position:center 25%"/></figure><div class="body"><span class="eyebrow">Für dich</span><h3>Entspannungskurse in Osterode</h3><p>PMR und QiGong ab 9. Februar 2027, von vielen Krankenkassen bezuschusst.</p><a class="textlink" href="#balance">Kurse ansehen</a></div></article>
+  <article class="card"><figure class="photo"><img alt="Andrea spielt einen großen Gong" src="img/gong.jpg"/></figure><div class="body"><span class="eyebrow">Für dein Team</span><h3>Auszeiten für Firmen</h3><p>Kurse und Klang im Betrieb. Arbeitgeber können bis zu 600 € pro Person und Jahr steuerfrei übernehmen.</p><a class="textlink" href="#firmen">Angebote für Teams</a></div></article>
+  <article class="card"><figure class="photo"><img alt="Andrea sitzt mit ihrem Hund auf einem Felsen am Wasser" src="img/andrea-hund-wasser.jpg" style="object-position:center 70%"/></figure><div class="body"><span class="eyebrow">Für deinen Hund</span><h3>Liebe geht auch durch den Napf</h3><p>Kostenlose Futterberatung und ein Gratis-E-Book zur artgerechten Ernährung.</p><a class="textlink" href="#ernaehrung">Zur Hundeernährung</a></div></article>
+  <article class="card"><figure class="photo"><img alt="Drei Gongs vor der Felswand der Einhornhöhle, davor Kerzen" src="img/hoehle-gongs.jpg"/></figure><div class="body"><span class="eyebrow">Klang in der Höhle</span><h3>Klang &amp; Stille</h3><p>Klangmeditation mit Gong und Schalen tief in der Einhornhöhle.</p><a class="textlink" href="#klang">Die Einhornhöhle entdecken</a></div></article>
  </div>
 </div></section>
 
@@ -365,9 +368,8 @@ footer a{color:inherit;text-underline-offset:3px}
 <!-- ===== 02 Lebensbalance ===== -->
 <section class="detail band" id="balance"><div class="wrap two">
  <div>
-  <span class="eyebrow">01 · Gesundheit &amp; Lebensbalance</span>
+  <span class="eyebrow">Entspannungskurse 2027</span>
   <h2>Nicht immer mehr. Sondern wieder mehr bei sich.</h2>
-  <div class="media"><figure class="photo wide"><img alt="Sonnenuntergang über einem Strand mit Palmen" src="img/sonnenuntergang.jpg"/></figure></div>
  </div>
  <div class="prose">
   <p class="lead">Wer viel Verantwortung trägt, verliert manchmal aus dem Blick, was er selbst braucht. Hier lernst du einfache Übungen, die du danach jeden Tag allein anwenden kannst.</p>
@@ -397,26 +399,27 @@ footer a{color:inherit;text-underline-offset:3px}
   <h2>Auszeiten, die im Arbeitsalltag ankommen.</h2>
   <p class="lead">Gesunde Mitarbeitende brauchen keine perfekten Programme. Sondern Momente, in denen sie durchatmen können.</p>
   <p>Ich bringe Ruhe, Klang und Bewegung dorthin, wo gearbeitet wird: in deinen Betrieb, in andere Räume oder in die Einhornhöhle. Für kleine Teams genauso wie für größere Firmen.</p>
+  <p class="foerder"><strong>Gut zu wissen:</strong> Alle meine Kurse (Autogenes Training, PMR und QiGong) sind zertifiziert. Arbeitgeber können zertifizierte Präventionskurse unter bestimmten Voraussetzungen steuer- und sozialversicherungsfrei für ihre Mitarbeitenden bezahlen, bis zu 600 Euro pro Person und Jahr (§ 3 Nr. 34 EStG).</p>
  </div>
  <div class="firmen-liste">
-  <article class="firmen-item"><span class="eyebrow">01 · Advent</span><h3>Adventskalender fürs Team</h3><p>Ein kleiner Moment Ruhe, jeden Tag vom 1. bis 24. Dezember.</p>
-   <details><summary>Mehr erfahren</summary>
+  <article class="firmen-item"><span class="eyebrow">Advent</span><h3>Adventskalender fürs Team</h3><p>Ein kleiner Moment Ruhe, jeden Tag vom 1. bis 24. Dezember.</p>
+   <details><summary>So läuft es ab</summary>
     <p>Die Adventszeit ist in vielen Firmen die vollste Zeit des Jahres. Jahresabschluss, Weihnachtsfeier, Termine. Mit meinem Adventskalender schenkst du deinem Team jeden Tag einen kurzen Impuls zum Durchatmen: einen Gedanken, eine kleine Übung oder eine Frage, die guttut.</p>
     <h4>So läuft es ab</h4><ol><li>Du meldest dich bei mir und sagst, wie viele Mitarbeitende den Kalender bekommen sollen.</li><li>Deine Mitarbeitenden erhalten ihren Zugang.</li><li>Ab dem 1. Dezember öffnet sich jeden Tag ein neues Türchen.</li></ol>
     <ul class="fakten"><li><strong>Dauer:</strong> 24 Tage, jeden Tag ein kurzer Impuls</li><li><strong>Gruppengröße:</strong> vom kleinen Team bis zur ganzen Firma</li><li><strong>Ort:</strong> digital, am Arbeitsplatz oder zu Hause</li><li><strong>Preis:</strong> Bitte Angebot anfordern.</li></ul>
     <p><strong>Was es deiner Firma bringt:</strong> ein Weihnachtsgeschenk, das nicht im Schrank verschwindet. Wertschätzung, die jeden Tag spürbar ist. Und kurze Pausen, die mitten im Jahresendstress entlasten.</p>
    </details>
   </article>
-  <article class="firmen-item"><span class="eyebrow">02 · Kurse</span><h3>Entspannungskurse im Betrieb</h3><p>Zertifizierte Kurse, die dein Team selbst im Alltag anwenden kann.</p>
-   <details><summary>Mehr erfahren</summary>
+  <article class="firmen-item"><span class="eyebrow">Kurse</span><h3>Entspannungskurse im Betrieb</h3><p>Zertifizierte Kurse, die dein Team selbst im Alltag anwenden kann.</p>
+   <details><summary>So läuft es ab</summary>
     <p>Stress lässt sich nicht immer vermeiden. Aber man kann lernen, besser mit ihm umzugehen. In meinen Kursen lernen deine Mitarbeitenden einfache Methoden, die sie danach selbst nutzen können: in der Mittagspause, vor einem schwierigen Gespräch oder am Abend zum Abschalten.</p><ul><li><strong>Autogenes Training:</strong> Mit kurzen Formeln zur Ruhe kommen. Gut für Menschen, die viel im Kopf haben.</li><li><strong>Progressive Muskelentspannung (PMR):</strong> Muskeln bewusst anspannen und wieder loslassen. Leicht zu lernen und sehr alltagstauglich.</li><li><strong>QiGong:</strong> Ruhige, fließende Bewegungen mit bewusstem Atmen. Gut für alle, die viel sitzen.</li></ul><p><strong>Alle Kurse sind zertifiziert.</strong></p>
     <h4>So läuft es ab</h4><ol><li>Wir sprechen kurz über dein Team, euren Arbeitsalltag und welcher Kurs passt.</li><li>Wir legen Termine fest, zum Beispiel einmal pro Woche zur gleichen Zeit.</li><li>Der Kurs findet bei euch vor Ort statt. Es braucht nur einen ruhigen Raum und bequeme Kleidung.</li></ol>
     <ul class="fakten"><li><strong>Dauer:</strong> Autogenes Training und PMR: je 8 Termine à 90 Minuten. QiGong: 8 Termine à 75 Minuten</li><li><strong>Ort:</strong> bei euch im Betrieb, vor Ort</li><li><strong>Start:</strong> ab Februar 2027</li><li><strong>Preis:</strong> Bitte Angebot anfordern.</li></ul>
     <p><strong>Was es deiner Firma bringt:</strong> Mitarbeitende, die Werkzeuge gegen Stress kennen und selbst anwenden. Weil alle drei Kurse zertifiziert sind, kann deine Firma sie unter bestimmten Voraussetzungen steuer- und sozialversicherungsfrei bezahlen, bis 600 Euro pro Person und Jahr (§ 3 Nr. 34 EStG).</p>
    </details>
   </article>
-  <article class="firmen-item"><span class="eyebrow">03 · Klang</span><h3>Klang-Auszeit fürs Team</h3><p>Gong und Klangschalen in der Einhornhöhle oder in euren eigenen Räumen.</p>
-   <details><summary>Mehr erfahren</summary>
+  <article class="firmen-item"><span class="eyebrow">Klang</span><h3>Klang-Auszeit fürs Team</h3><p>Gong und Klangschalen in der Einhornhöhle oder in euren eigenen Räumen.</p>
+   <details><summary>So läuft es ab</summary>
     <p>Kein Handy, kein Verkehr, kein Büro. In der Einhornhöhle im Südharz ist es so still wie kaum noch irgendwo. Dort spiele ich für dein Team Gong und Klangschalen. Niemand muss etwas leisten oder können. Alle dürfen einfach da sein und hören. Die Klang-Auszeit ist auch in anderen Räumen möglich, zum Beispiel in euren eigenen Firmenräumen. Dann bringe ich Gong und Klangschalen zu euch.</p>
     <h4>So läuft es ab</h4><ol><li>Wir treffen uns am Eingang der Höhle oder in eurem Raum.</li><li>Alle machen es sich im Sitzen bequem.</li><li>Ich führe mit ein paar Worten ins Ankommen.</li><li>Dann spielen Gong und Klangschalen.</li><li>Zum Schluss ist Zeit für Stille und, wer mag, einen kurzen Austausch.</li></ol>
     <ul class="fakten"><li><strong>Gruppengröße:</strong> Ein individueller Termin für eure Firma ist ab einer Mindestteilnehmerzahl bzw. einem Mindestbetrag möglich.</li><li><strong>Ort:</strong> Einhornhöhle bei Scharzfeld oder andere Räume, z. B. eure eigenen Firmenräume</li><li><strong>Für die Höhle mitbringen:</strong> warme Kleidung, 2 Decken, feste Schuhe (in der Höhle ist es auch im Sommer kühl)</li><li><strong>Preis:</strong> Bitte Angebot anfordern.</li></ul>
@@ -424,8 +427,8 @@ footer a{color:inherit;text-underline-offset:3px}
     <p class="mini">Wer schwanger ist, einen Herzschrittmacher hat oder gerade gesundheitlich angeschlagen ist, spricht mich bitte vorher an. Ein Klangerlebnis ist ein Entspannungsangebot und ersetzt keine ärztliche Behandlung. Anders als die Kurse ist es nicht zertifiziert.</p>
    </details>
   </article>
-  <article class="firmen-item"><span class="eyebrow">04 · Workshop</span><h3>Kräfte gut einteilen</h3><p>Ein Impuls für Teams, die viel leisten und dabei gesund bleiben wollen.</p>
-   <details><summary>Mehr erfahren</summary>
+  <article class="firmen-item"><span class="eyebrow">Workshop</span><h3>Kräfte gut einteilen</h3><p>Ein Impuls für Teams, die viel leisten und dabei gesund bleiben wollen.</p>
+   <details><summary>So läuft es ab</summary>
     <p>Wer viel Verantwortung trägt, merkt oft erst spät, dass die Kraft nachlässt. In diesem Workshop schauen wir gemeinsam hin: Woran erkenne ich, dass es zu viel wird? Was gibt mir Energie, was kostet sie? Und wie baue ich kleine Pausen so in den Tag ein, dass sie wirklich wirken? Es geht nicht um Selbstoptimierung, sondern um einen ehrlichen Blick auf die eigenen Grenzen.</p>
     <h4>So läuft es ab</h4><ol><li>Kurzer Impuls: Was passiert bei Dauerstress im Körper und im Kopf?</li><li>Selbstcheck: Jede Person schaut für sich auf ihre Warnsignale und Kraftquellen.</li><li>Praxis: Zwei bis drei kurze Entspannungsübungen zum Mitnehmen, zum Beispiel aus PMR oder QiGong.</li><li>Austausch im Team: Was können wir im Arbeitsalltag gemeinsam anders machen?</li></ol>
     <ul class="fakten"><li><strong>Ort:</strong> bei euch im Betrieb oder in einem Seminarraum</li><li><strong>Preis:</strong> Bitte Angebot anfordern.</li></ul>
@@ -434,7 +437,6 @@ footer a{color:inherit;text-underline-offset:3px}
   </article>
  </div>
  <div class="prose">
-  <p class="foerder"><strong>Gut zu wissen:</strong> Alle meine Kurse (Autogenes Training, PMR und QiGong) sind zertifiziert. Arbeitgeber können zertifizierte Präventionskurse unter bestimmten Voraussetzungen steuer- und sozialversicherungsfrei für ihre Mitarbeitenden bezahlen, bis zu 600 Euro pro Person und Jahr (§ 3 Nr. 34 EStG). Sprich mich gern darauf an.</p>
   <p>Jedes Angebot stimme ich auf dein Team ab: auf die Größe, den Arbeitsalltag und das, was gerade gebraucht wird.</p>
   <div class="actions"><a class="btn" href="mailto:andrea@nielbock.de?subject=Anfrage%20f%C3%BCr%20mein%20Team">Angebot für mein Team anfragen</a><a class="btn secondary" href="#kontakt">Andere Wege zum Kontakt</a></div>
  </div>
@@ -443,7 +445,7 @@ footer a{color:inherit;text-underline-offset:3px}
 <!-- ===== 03 Hundeernährung ===== -->
 <section class="detail" id="ernaehrung"><div class="wrap two">
  <div>
-  <span class="eyebrow">02 · Hunde · Ernährung · Lebensfreude</span>
+  <span class="eyebrow">Für deinen Hund</span>
   <h2>Liebe geht auch durch den Napf.</h2>
   <div class="media"><figure class="photo wide"><img alt="Andrea sitzt mit ihrem Hund auf einem Felsen am Wasser" src="img/andrea-hund-wasser.jpg" style="object-position:center 70%"/></figure></div>
  </div>
@@ -494,7 +496,7 @@ footer a{color:inherit;text-underline-offset:3px}
 <!-- ===== 01 Klang & Stille ===== -->
 <section class="detail" id="klang"><div class="wrap two">
  <div>
-  <span class="eyebrow">03 · Klang und Stille in der Einhornhöhle</span>
+  <span class="eyebrow">Klang und Stille in der Einhornhöhle</span>
   <h2>Wo die Welt für einen Moment leiser wird.</h2>
   <div class="media"><figure class="photo wide"><img alt="Gongs und Klangschalen im Kerzenlicht in der Einhornhöhle" src="img/einhornhoehle.jpg" style="aspect-ratio:1/1;object-position:center top"/></figure></div>
  </div>
@@ -502,11 +504,25 @@ footer a{color:inherit;text-underline-offset:3px}
   <p class="lead">Manche Orte laden uns ein, für eine Weile nichts leisten zu müssen.</p>
   <p>Die Einhornhöhle ist für mich ein solcher Ort. Ihre besondere Atmosphäre, der Klang von Schalen und Gongs und die Momente dazwischen schaffen Raum, um anzukommen und den Alltag ein Stück hinter sich zu lassen.</p>
   <p>Bei „Klang und Stille“ lädst du dich zu einer Klangmeditation in der Einhornhöhle ein. Eine Meditation dauert etwa 75 Minuten.</p>
-  <p class="mini">Neue Termine gibt es ab April bzw. Mai. Sie werden rechtzeitig hier bekannt gegeben.</p>
-  <div class="actions"><a class="btn secondary" href="https://www.einhornhoehle.de/" rel="noopener" target="_blank">Zur Einhornhöhle</a></div>
+  <p><strong>Die nächsten Klangabende gibt es ab April/Mai.</strong> Schreib mir kurz, dann bekommst du die Termine als Erste.</p>
+  <div class="actions"><a class="btn" href="https://wa.me/491708942976?text=Hallo%20Andrea%2C%20bitte%20schick%20mir%20die%20Termine%20f%C3%BCr%20die%20Klangabende%20in%20der%20Einhornh%C3%B6hle." rel="noopener" target="_blank">Termine zuerst erfahren</a><a class="btn secondary" href="https://www.einhornhoehle.de/" rel="noopener" target="_blank">Zur Einhornhöhle</a></div>
  </div>
 </div></section>
 
+
+<!-- ===== Kontakt ===== -->
+<section class="contact" id="kontakt"><div class="wrap two">
+ <div><span class="eyebrow">Kontakt</span><h2>Schreib mir einfach.</h2></div>
+ <div class="prose">
+  <p class="lead">Fragen zu Kursen, Angeboten für dein Team oder zur Futterberatung? Am schnellsten erreichst du mich per WhatsApp.</p>
+  <div class="contact-card">
+   <a class="btn whatsapp" href="https://wa.me/491708942976" rel="noopener" target="_blank">WhatsApp</a>
+   <a class="btn secondary" href="mailto:andrea@nielbock.de">E-Mail</a>
+   <a class="btn secondary" href="tel:+491708942976">Anrufen</a>
+  </div>
+  <p class="contact-social"><span>Folge mir:</span> <a href="https://www.facebook.com/nielbock.de/" rel="noopener" target="_blank">Facebook</a> <a href="https://www.instagram.com/andreanielbock_rauszeiten/" rel="noopener" target="_blank">Instagram</a></p>
+ </div>
+</div></section>
 
 <!-- ===== Ein Augenblick für dich ===== -->
 <section class="audio-area" id="augenblick"><div class="wrap">
@@ -615,19 +631,6 @@ footer a{color:inherit;text-underline-offset:3px}
  </div>
 </div></section>
 
-<!-- ===== Kontakt ===== -->
-<section class="contact" id="kontakt"><div class="wrap two">
- <div><span class="eyebrow">Kontakt</span><h2>Schreib mir einfach.</h2></div>
- <div class="prose">
-  <p class="lead">Fragen zu Kursen, Angeboten für dein Team oder zur Futterberatung? Am schnellsten erreichst du mich per WhatsApp.</p>
-  <div class="contact-card">
-   <a class="btn whatsapp" href="https://wa.me/491708942976" rel="noopener" target="_blank">WhatsApp</a>
-   <a class="btn secondary" href="mailto:andrea@nielbock.de">E-Mail</a>
-   <a class="btn secondary" href="tel:+491708942976">Anrufen</a>
-  </div>
-  <p class="contact-social"><span>Folge mir:</span> <a href="https://www.facebook.com/nielbock.de/" rel="noopener" target="_blank">Facebook</a> <a href="https://www.instagram.com/andreanielbock_rauszeiten/" rel="noopener" target="_blank">Instagram</a></p>
- </div>
-</div></section>
 
 <!-- ===== Impressum ===== -->
 <section class="legal" id="impressum"><div class="wrap prose">
@@ -697,7 +700,7 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <footer><div class="wrap">
  <div class="brand"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch entspannt</small></span></div>
- <p class="mini footer-links"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#start">Nach oben</a></p>
+ <p class="mini footer-links"><a href="zusammenarbeit.html">Zusammenarbeit</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#start">Nach oben</a></p>
  
 </div></footer>
 
