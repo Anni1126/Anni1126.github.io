@@ -301,8 +301,25 @@ footer a{color:inherit;text-underline-offset:3px}
  .advent-sticker.hund{left:auto!important;right:-50px!important}
  .advent-sticker span{font-size:1.15rem!important}.advent-sticker b{font-size:.68rem!important}.advent-sticker i{font-size:.82rem!important}
 }
+/* Runde 2: Hero mobil kompakter, Button über der Falz */
+.vertrauen{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:.82rem;color:var(--sub)}
+.faq details{border-top:1px solid var(--line);padding:10px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}.faq details p{margin:.6em 0 0}
+@media(max-width:819px){
+ .nav{gap:6px;padding:10px 0 8px}
+ .hero .photo{max-height:170px!important;aspect-ratio:16/9!important;margin-bottom:22px!important}
+ .hero .photo img{object-position:center 30%}
+ .advent-sticker{width:86px!important;padding:5px 5px 7px!important;bottom:-26px!important;top:auto!important;left:-6px!important;right:auto!important}
+ .advent-sticker.hund{left:auto!important;right:-6px!important}
+ .card .photo img{aspect-ratio:2/1;object-fit:cover}
+ .advent-sticker b{font-size:.5rem!important;letter-spacing:.06em!important}.advent-sticker span{font-size:.78rem!important;line-height:1.15}.advent-sticker i{font-size:.62rem!important}
+ .hero .copy{padding:18px 20px 40px}
+ .hero h1{font-size:2.1rem;margin:.15em 0 .3em}
+ .hero .lead{font-size:1.02rem;margin-bottom:.8em}
+ .hero .actions{gap:10px}
+}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="#start"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch erfolgreich</small></span></a><nav aria-label="Hauptnavigation"><details class="nav-advent"><summary>Advent ▾</summary><div><a href="adventskalender/">🌿 Durchatmen im Advent</a><a href="adventsnapf/">🐾 Adventsnapf für dich und deinen Hund</a></div></details><a href="#ueber">Über Andrea</a><a href="#magazin">Magazin</a><a href="#angebote">Angebote</a><a href="kurse/">Kurse 2027</a><a href="#firmen">Für Firmen</a><a href="#kontakt">Kontakt</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#start"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch erfolgreich</small></span></a><nav aria-label="Hauptnavigation"><details class="nav-advent"><summary>Advent ▾</summary><div><a href="adventskalender/">🌿 Durchatmen im Advent</a><a href="adventsnapf/">🐾 Adventsnapf für dich und deinen Hund</a></div></details><a href="kurse/">Kurse 2027</a><a href="#firmen">Für Firmen</a><a href="#ernaehrung">Hund</a><a href="#kontakt">Kontakt</a></nav></div></header>
 
 <main id="start">
 
@@ -312,9 +329,9 @@ footer a{color:inherit;text-underline-offset:3px}
  <div class="copy">
   <span class="eyebrow">Entspannung · Klang · Hundeernährung · Osterode am Harz</span>
   <h1>Endlich wieder runterkommen.</h1>
-  <p class="lead">Entspannungskurse in Osterode, die viele Krankenkassen bezuschussen. Dazu Klang in der Einhornhöhle und Ernährungsberatung für deinen Hund.</p>
-  <p>Ich bin Andrea. Mit zertifizierten Kursen in PMR, QiGong und Autogenem Training zeige ich dir, wie du im Alltag wieder zur Ruhe kommst.</p>
-  <div class="actions"><a class="btn" href="kurse/">Kursplatz ab 9. Februar sichern</a><a class="btn secondary" href="#ebook">Gratis-E-Book für Hundehalter</a></div>
+  <p class="lead">Ich bin Andrea. In meinen Entspannungskursen in Osterode lernst du, im Alltag wieder zur Ruhe zu kommen. Viele Krankenkassen zahlen mit.</p>
+  <div class="actions"><a class="btn" href="kurse/">Kursplatz ab 9. Februar sichern</a><a class="btn secondary" href="#angebote">Alle Angebote ansehen</a></div>
+  <p class="vertrauen"><span>✓ Zertifiziert nach § 20 SGB V</span><span>✓ PMR · QiGong · Autogenes Training</span><span>✓ Fitnessunion Osterode</span></p>
  </div>
 </div>
 
@@ -325,7 +342,7 @@ footer a{color:inherit;text-underline-offset:3px}
  <p class="prose">Kurse, Hundeernährung und Klang. Such dir aus, was du gerade brauchst.</p>
  <div class="cards">
   <article class="card"><figure class="photo"><img alt="Füße im Gras, dahinter das Meer unter blauem Himmel" src="img/auszeit-meer.jpg"/></figure><div class="body"><span class="eyebrow">01 · Kurse 2027</span><h3>Entspannungskurse in Osterode</h3><p>PMR und QiGong ab 9. Februar 2027, von vielen Krankenkassen bezuschusst.</p><a class="textlink" href="#balance">Kurse ansehen</a></div></article>
-  <article class="card"><figure class="photo"><img alt="Andreas Hund schaut aus dem Wohnmobil in den Sonnenuntergang mit Palmen" src="img/hund-sonnenuntergang.jpg"/></figure><div class="body"><span class="eyebrow">02 · Für deinen Hund</span><h3>Liebe geht auch durch den Napf</h3><p>Ernährung, die zu deinem Hund passt. Mit kostenlosem E-Book und kostenloser Futterberatung.</p><a class="textlink" href="#ernaehrung">Zur Hundeernährung</a></div></article>
+  <article class="card"><figure class="photo"><img alt="Andreas Hund schaut aus dem Wohnmobil in den Sonnenuntergang mit Palmen" src="img/hund-sonnenuntergang.jpg"/></figure><div class="body"><span class="eyebrow">02 · Für deinen Hund</span><h3>Liebe geht auch durch den Napf</h3><p>Kostenlose Futterberatung und ein Gratis-E-Book zur artgerechten Ernährung.</p><a class="textlink" href="#ernaehrung">Zur Hundeernährung</a></div></article>
   <article class="card"><figure class="photo"><img alt="Drei Gongs vor der Felswand der Einhornhöhle, davor Kerzen" src="img/hoehle-gongs.jpg"/></figure><div class="body"><span class="eyebrow">03 · Klang in der Höhle</span><h3>Klang &amp; Stille</h3><p>Klangmeditation mit Gong und Schalen tief in der Einhornhöhle.</p><a class="textlink" href="#klang">Die Einhornhöhle entdecken</a></div></article>
   <article class="card"><figure class="photo"><img alt="Wohnmobil am Rand eines Lavendelfelds" src="img/unterwegs-camper.jpg"/></figure><div class="body"><span class="eyebrow">04 · Eigene Wege</span><h3>Zusammenarbeit &amp; Perspektiven</h3><p>Du überlegst, selbst unternehmerisch tätig zu werden? Hier erzähle ich, wie ich arbeite.</p><a class="textlink" href="zusammenarbeit.html">Mehr zur Zusammenarbeit</a></div></article>
  </div>
@@ -339,13 +356,16 @@ footer a{color:inherit;text-underline-offset:3px}
   <div class="media"><figure class="photo wide"><img alt="Sonnenuntergang über einem Strand mit Palmen" src="img/sonnenuntergang.jpg"/></figure></div>
  </div>
  <div class="prose">
-  <p class="lead">Wer viel Verantwortung trägt, verliert manchmal aus dem Blick, was er selbst braucht.</p>
-  <p>Wir organisieren, kümmern uns, halten durch. Und irgendwann stellt sich die Frage, wie viel Raum eigentlich noch für uns selbst bleibt.</p>
-  <p>Mir geht es nicht um Selbstoptimierung. Sondern darum, die eigenen Bedürfnisse ernst zu nehmen, Warnsignale wahrzunehmen und bewusster mit den eigenen Kräften umzugehen.</p>
+  <p class="lead">Wer viel Verantwortung trägt, verliert manchmal aus dem Blick, was er selbst braucht. Hier lernst du einfache Übungen, die du danach jeden Tag allein anwenden kannst.</p>
   <h3>Kurse 2027: Start am Dienstag, 9. Februar</h3>
-  <p>Progressive Muskelentspannung (PMR) und QiGong können hilfreiche Wege sein, um wieder bei sich anzukommen. Beide Kurse starten am <strong>Dienstag, 9. Februar 2027</strong>: PMR um 18:00 Uhr (8 Termine à 90 Minuten, 150 €), QiGong um 19:30 Uhr (8 Termine à 75 Minuten, 145 €).</p>
+  <p>Beide Kurse starten am <strong>Dienstag, 9. Februar 2027</strong>: PMR um 18:00 Uhr (8 Termine à 90 Minuten, 150 €), QiGong um 19:30 Uhr (8 Termine à 75 Minuten, 145 €).</p>
   <p class="mini">Ort: Fitnessunion Osterode, An der Söse 11, 37520 Osterode am Harz. Präventionskurse nach § 20 SGB V, viele Krankenkassen bezuschussen die Teilnahme.</p>
-  <div class="actions"><a class="btn" href="kurse/">Zu den Kursen und zur Anmeldung</a></div>
+  <div class="actions"><a class="btn" href="kurse/">Kursplatz sichern</a></div>
+  <div class="faq">
+   <details><summary>Ist das auch was für Anfänger?</summary><p>Ja. Du brauchst keine Vorkenntnisse und musst nicht sportlich sein. Ich leite jede Übung Schritt für Schritt an.</p></details>
+   <details><summary>Wie bekomme ich den Zuschuss von der Krankenkasse?</summary><p>Die Kurse sind als Präventionskurse nach § 20 SGB V anerkannt. Nach dem Kurs bekommst du eine Teilnahmebescheinigung, die du bei deiner Krankenkasse einreichst. Die meisten Kassen setzen voraus, dass du an mindestens 80 % der Termine teilgenommen hast. Wie viel erstattet wird, ist je nach Kasse unterschiedlich. Frag am besten vorher kurz nach.</p></details>
+   <details><summary>PMR oder QiGong – was passt zu mir?</summary><p>PMR ist ideal, wenn du schnell spürbar entspannen willst: Du spannst Muskeln an und lässt wieder los, im Liegen oder Sitzen. QiGong verbindet ruhige Bewegung mit Atmung und passt, wenn du lieber in Bewegung zur Ruhe kommst. Wenn du unsicher bist, schreib mir.</p></details>
+  </div>
  </div>
 </div></section>
 
@@ -407,11 +427,9 @@ footer a{color:inherit;text-underline-offset:3px}
   <div class="media"><figure class="photo wide"><img alt="Andrea sitzt mit ihrem Hund auf einem Felsen am Wasser" src="img/andrea-hund-wasser.jpg" style="object-position:center 70%"/></figure></div>
  </div>
  <div class="prose">
-  <p class="lead">Weil Wohlbefinden bei den kleinen Dingen beginnt.</p>
-  <p>Unsere Hunde begleiten uns durch den Alltag. Sie bringen uns in Bewegung, schenken uns Nähe und erinnern uns oft daran, wie schön die einfachen Dinge sein können.</p>
-  <p>Zu dieser besonderen Verbindung gehört für mich auch die Frage, wie wir unsere Hunde ernähren. Eine ausgewogene, an den jeweiligen Hund angepasste Ernährung trägt dazu bei, ihn gut zu versorgen – in jungen Jahren ebenso wie im Alter.</p>
-  <p>Doch kein Hund ist wie der andere. Lebensphase, Aktivität und individuelle Bedürfnisse spielen eine Rolle. Deshalb beginnt eine gute Beratung für mich mit Zuhören und genauem Hinsehen, nicht mit einer fertigen Antwort.</p>
-  <p>Wenn es unseren Hunden gut geht, macht das auch uns Menschen glücklich. Wir wünschen uns schließlich, dass sie lange gesund, zufrieden und voller Lebensfreude an unserer Seite bleiben.</p>
+  <p class="lead">Kein Hund ist wie der andere. Deshalb beginnt meine Beratung mit Zuhören und genauem Hinsehen, nicht mit einer fertigen Antwort.</p>
+  <p>Lebensphase, Aktivität und individuelle Bedürfnisse spielen eine Rolle. Gemeinsam finden wir eine Ernährung, die zu deinem Hund passt, in jungen Jahren ebenso wie im Alter.</p>
+  <!-- PLATZHALTER: Kundenstimme Futterberatung -->
   <div class="ebook" id="ebook">
    <div class="ebook-top">
     <div class="buch" aria-hidden="true">
@@ -438,29 +456,15 @@ footer a{color:inherit;text-underline-offset:3px}
    </div>
    <div class="ebook-extras">
     <div class="extra">
-     <div class="extra-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="14" height="30" rx="7"/><path d="M9 22h14"/><circle cx="31" cy="27" r="9"/><path d="M37.5 33.5L44 40"/><path d="M27 27h8M31 23v8"/></svg></div>
-     <div>
-      <h4>Wurmtest für zu Hause</h4>
-      <p>Statt auf Verdacht zu entwurmen: Mit einer Kotuntersuchung siehst du, ob eine Wurmkur wirklich nötig ist.</p>
-      <a class="textlink" href="https://vetevo.de?sca_ref=9269253.CzPjpxCqjnW8&amp;utm_source=affiliate-andrea-nielbock-9269253&amp;utm_medium=affiliate&amp;utm_campaign=231981&amp;utm_term=Offline-Partner-(Flyer+Code)" rel="noopener sponsored" target="_blank">Wurmtest bestellen*</a>
-      <p class="mini" style="margin:8px 0 0">* Empfehlungslink: Ich bekomme eine kleine Provision, für dich ändert sich am Preis nichts.</p>
-     </div>
-    </div>
-    <div class="extra">
      <div class="extra-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="3"/><path d="M6 19h36M15 6v8M33 6v8"/><path d="M24 36s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.6 3.2 3.2 0 0 1 6 1.6c0 4.4-6 8-6 8z"/></svg></div>
      <div>
       <h4>Kostenlose Futterberatung</h4>
-      <p>Wir schauen gemeinsam auf deinen Hund, seinen Alltag und sein Futter. Unverbindlich und in Ruhe.</p>
+      <p>Wir schauen gemeinsam auf deinen Hund, seinen Alltag und sein Futter. Unverbindlich, in Ruhe und mit einer kleinen Kostprobe für den vierbeinigen Gast.</p>
       <a class="textlink" href="https://www.supersaas.de/schedule/andrea_nielbock/Buch_dir_deinen_Termin" rel="noopener" target="_blank">Termin aussuchen</a><br/>
       <a class="textlink" href="https://www.supersaas.de/form/andrea_nielbock/Futterberatung" rel="noopener" target="_blank">Vorab ein paar Fragen zu deinem Hund</a>
      </div>
     </div>
    </div>
-  </div>
-  <div class="book">
-   <h3 style="margin-top:0">Darf ich deinen Hund zum Festessen einladen?</h3>
-   <p>Eine Einladung, Ernährung einmal aus einer anderen Perspektive kennenzulernen: mit Zeit für Fragen, einem persönlichen Gespräch und natürlich etwas zum Probieren für den vierbeinigen Gast.</p>
-   <a class="btn" href="https://www.supersaas.de/schedule/andrea_nielbock/Buch_dir_deinen_Termin" rel="noopener" target="_blank">Termin für deinen Hund anfragen</a>
   </div>
   <p class="note">Bei meiner Ernährungsberatung arbeite ich mit REICO Vital-Systeme. Gern erzähle ich dir im persönlichen Gespräch, warum ich mich dafür entschieden habe.</p>
  </div>
@@ -476,7 +480,6 @@ footer a{color:inherit;text-underline-offset:3px}
  <div class="prose">
   <p class="lead">Manche Orte laden uns ein, für eine Weile nichts leisten zu müssen.</p>
   <p>Die Einhornhöhle ist für mich ein solcher Ort. Ihre besondere Atmosphäre, der Klang von Schalen und Gongs und die Momente dazwischen schaffen Raum, um anzukommen und den Alltag ein Stück hinter sich zu lassen.</p>
-  <p>Es geht nicht darum, etwas Bestimmtes zu erreichen. Sondern darum, sich Zeit zu nehmen: für die Stille, für das Hören, für das eigene Empfinden.</p>
   <p>Bei „Klang und Stille“ lädst du dich zu einer Klangmeditation in der Einhornhöhle ein. Eine Meditation dauert etwa 75 Minuten.</p>
   <p class="mini">Neue Termine gibt es ab April bzw. Mai. Sie werden rechtzeitig hier bekannt gegeben.</p>
   <div class="actions"><a class="btn secondary" href="https://www.einhornhoehle.de/" rel="noopener" target="_blank">Zur Einhornhöhle</a></div>
@@ -485,11 +488,11 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <!-- ===== Über Andrea ===== -->
 <section id="ueber"><div class="wrap two">
- <div><span class="eyebrow">Über Andrea</span><h2>Neugierig bleiben. Auch auf sich selbst.</h2></div>
+ <div><span class="eyebrow">Über Andrea</span><h2>Warum ich Menschen beim Runterkommen begleite.</h2></div>
  <div class="prose">
   <p class="lead">Ich glaube nicht, dass wir irgendwann fertig sind mit dem Leben. Es verändert sich – und wir dürfen uns mitverändern.</p>
   <p>Ich begleite Menschen, die viel Verantwortung tragen, dabei, wieder bei sich anzukommen: mit Entspannung, Klang und Bewegung. Und weil mein Hund mich jeden Tag begleitet, liegt mir auch seine Ernährung am Herzen.</p>
-  <a class="textlink" href="#magazin">Gedanken aus meinem Leben lesen</a>
+  <a class="textlink" href="zusammenarbeit.html">Meine Geschichte lesen</a>
  </div>
 </div></section>
 
@@ -516,14 +519,7 @@ footer a{color:inherit;text-underline-offset:3px}
 <!-- ===== Magazin ===== -->
 <section id="magazin"><div class="wrap">
  <span class="eyebrow">Magazin · Gedanken, die bleiben</span>
- <h2>Geschichten aus dem echten Leben.</h2>
- <div class="feature">
-  <figure class="photo wide"><img alt="Andrea steht im Meer und breitet die Arme aus" src="img/offen-am-meer.jpg" style="object-position:center 20%"/></figure>
-  <div>
-   <h3 style="margin-top:0">Offen bleiben, auch wenn sich Pläne ändern.</h3>
-   <p>Manchmal entstehen die interessantesten Wege nicht aus einem großen Entschluss, sondern aus vielen kleinen Erfahrungen. Ein Text über Neugier, Veränderung und die Freiheit, das eigene Leben immer wieder neu zu betrachten.</p>
-  </div>
- </div>
+ <h2>Gedanken für ruhigere Tage.</h2>
 
  <!-- Gedanke der Woche: wechselt automatisch jeden Montag (Liste GEDANKEN im Skript unten) -->
  <div class="gedanke" id="gedanke-der-woche" aria-live="polite">
@@ -609,10 +605,9 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <!-- ===== Kontakt ===== -->
 <section class="contact" id="kontakt"><div class="wrap two">
- <div><span class="eyebrow">Kontakt</span><h2>Vielleicht beginnt alles mit einem Gespräch.</h2></div>
+ <div><span class="eyebrow">Kontakt</span><h2>Schreib mir einfach.</h2></div>
  <div class="prose">
-  <p class="lead">Eine Frage, eine Idee oder einfach Neugier?</p>
-  <p>Ich freue mich, von dir zu hören.</p>
+  <p class="lead">Fragen zu Kursen, Angeboten für dein Team oder zur Futterberatung? Am schnellsten erreichst du mich per WhatsApp.</p>
   <div class="contact-card">
    <a class="btn whatsapp" href="https://wa.me/491708942976" rel="noopener" target="_blank">WhatsApp</a>
    <a class="btn secondary" href="mailto:andrea@nielbock.de">E-Mail</a>
@@ -637,7 +632,7 @@ footer a{color:inherit;text-underline-offset:3px}
  <h3>Haftung für Links</h3>
  <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Werden mir Rechtsverletzungen bekannt, entferne ich solche Links umgehend.</p>
  <h3>Bildnachweis</h3>
- <p>Fotos: Andrea Nielbock. Das Video im Abschnitt „Du kannst alles schaffen“ wurde mit künstlicher Intelligenz (KI) erstellt, die Audio-Impulse unter „Ein Augenblick für dich“ mit einer KI-Version von Andreas Stimme.</p>
+ <p>Fotos: Andrea Nielbock. Das Video „Du kannst alles schaffen“ auf der Seite <a href="zusammenarbeit.html">Zusammenarbeit</a> wurde mit künstlicher Intelligenz (KI) erstellt, die Audio-Impulse unter „Ein Augenblick für dich“ mit einer KI-Version von Andreas Stimme.</p>
  <p><a class="textlink" href="#start">Zurück nach oben</a></p>
 </div></section>
 
