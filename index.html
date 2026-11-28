@@ -305,6 +305,7 @@ footer a{color:inherit;text-underline-offset:3px}
 .kostprobe{margin:1.4em 0;padding:18px 20px;background:var(--white);border:1px solid var(--line)}.kostprobe iframe{width:100%;height:166px;border:0;display:block;margin-top:6px}
 .advent-band{display:none;margin:0;padding:9px 20px;background:#2f6b4f;color:#fff;font-size:.86rem;text-align:center}.advent-band a{color:#fff;font-weight:600}
 @media(max-width:819px){.advent-band{display:block}.hero .advent-sticker{display:none!important}.hero .photo{width:calc(100% - 40px)!important}}
+.team-anfrage{margin-top:1.4em;padding:18px 20px;background:var(--white);border:1px solid var(--line)}.team-anfrage label{display:block;margin:10px 0 0;font-size:.9rem;color:var(--sub)}.team-anfrage input,.team-anfrage select{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0}.team-anfrage .actions{margin-top:16px}
 /* Runde 2: Hero mobil kompakter, Button über der Falz */
 .vertrauen{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:.82rem;color:var(--sub)}
 .faq details{border-top:1px solid var(--line);padding:10px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
@@ -337,7 +338,7 @@ footer a{color:inherit;text-underline-offset:3px}
   <h1>Du darfst dir wichtig sein.</h1>
   <p class="lead">Ich bin Andrea. Seit 2010 begleite ich Menschen dabei, gut für sich zu sorgen: in Entspannungskursen in Osterode, bei Klangabenden in der Einhornhöhle und in der Futterberatung für deinen Hund.</p>
   <div class="actions"><a class="btn" href="kurse/">Kursplatz ab 9. Februar sichern</a><a class="btn secondary" href="#angebote">Alle Angebote ansehen</a></div>
-  <p class="vertrauen"><span>✓ PMR &amp; QiGong, dienstags ab 9. Februar</span><span>✓ ab 145 €, viele Krankenkassen bezuschussen</span><span>✓ Zertifiziert nach § 20 SGB V</span></p>
+  <p class="vertrauen"><span>✓ PMR &amp; QiGong, dienstags ab 9. Februar</span><span>✓ ab 145 €, viele Krankenkassen bezuschussen</span><span>✓ Kleine Gruppen bis 15 Personen</span><span>✓ Zertifiziert nach § 20 SGB V</span></p>
  </div>
 </div>
 
@@ -384,6 +385,7 @@ footer a{color:inherit;text-underline-offset:3px}
    <p class="mini" style="margin:8px 0 0">Beim Abspielen wird der Player von SoundCloud geladen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
   </div>
   <div class="faq">
+   <details><summary>Wie läuft der Kurs ab, was bringe ich mit?</summary><p>Wir sind eine kleine Gruppe mit höchstens 15 Teilnehmenden und üben auf Matte und Stuhl. Bring bitte eine Decke, ein Kissen und Wasser zum Trinken mit, dazu bequeme Kleidung.</p></details>
    <details><summary>Ist das auch was für Anfänger?</summary><p>Ja. Du brauchst keine Vorkenntnisse und musst nicht sportlich sein. Ich leite jede Übung Schritt für Schritt an.</p></details>
    <details><summary>Wie bekomme ich den Zuschuss von der Krankenkasse?</summary><p>Die Kurse sind als Präventionskurse nach § 20 SGB V anerkannt. Nach dem Kurs bekommst du eine Teilnahmebescheinigung, die du bei deiner Krankenkasse einreichst. Die meisten Kassen setzen voraus, dass du an mindestens 80 % der Termine teilgenommen hast. Wie viel erstattet wird, ist je nach Kasse unterschiedlich. Frag am besten vorher kurz nach.</p></details>
    <details><summary>PMR oder QiGong – was passt zu mir?</summary><p>PMR ist ideal, wenn du schnell spürbar entspannen willst: Du spannst Muskeln an und lässt wieder los, im Liegen oder Sitzen. QiGong verbindet ruhige Bewegung mit Atmung und passt, wenn du lieber in Bewegung zur Ruhe kommst. Wenn du unsicher bist, schreib mir.</p></details>
@@ -398,6 +400,7 @@ footer a{color:inherit;text-underline-offset:3px}
   <h2>Auszeiten, die im Arbeitsalltag ankommen.</h2>
   <p class="lead">Gesunde Mitarbeitende brauchen keine perfekten Programme. Sondern Momente, in denen sie durchatmen können.</p>
   <p>Ich bringe Ruhe, Klang und Bewegung dorthin, wo gearbeitet wird: in deinen Betrieb, in andere Räume oder in die Einhornhöhle. Für kleine Teams genauso wie für größere Firmen.</p>
+  <p class="stimme" style="font-size:1rem"><strong>Erfahrung aus der Praxis:</strong> Über ein Jahr lang habe ich Pflegekräfte mit Stressmanagement begleitet – Menschen, die jeden Tag viel geben und kaum Pausen haben.</p>
   <p class="foerder"><strong>Gut zu wissen:</strong> Alle meine Kurse (Autogenes Training, PMR und QiGong) sind zertifiziert. Arbeitgeber können zertifizierte Präventionskurse unter bestimmten Voraussetzungen steuer- und sozialversicherungsfrei für ihre Mitarbeitenden bezahlen, bis zu 600 Euro pro Person und Jahr (§ 3 Nr. 34 EStG).</p>
  </div>
  <div class="firmen-liste">
@@ -437,7 +440,16 @@ footer a{color:inherit;text-underline-offset:3px}
  </div>
  <div class="prose">
   <p>Jedes Angebot stimme ich auf dein Team ab: auf die Größe, den Arbeitsalltag und das, was gerade gebraucht wird.</p>
-  <div class="actions"><a class="btn" href="mailto:andrea@nielbock.de?subject=Anfrage%20f%C3%BCr%20mein%20Team">Angebot für mein Team anfragen</a><a class="btn secondary" href="#kontakt">Andere Wege zum Kontakt</a></div>
+  <form class="team-anfrage" id="team-anfrage" onsubmit="return false">
+   <h3 style="margin-top:0">Angebot für dein Team anfragen</h3>
+   <p class="mini" style="margin-top:0">Vier kurze Angaben, dann bekommst du ein passendes Angebot.</p>
+   <label>Firma<input name="firma" autocomplete="organization" required></label>
+   <label>Wie viele Mitarbeitende?<input name="anzahl" inputmode="numeric" placeholder="z. B. 12"></label>
+   <label>Was interessiert dich?<select name="angebot"><option>Entspannungskurs im Betrieb</option><option>Klang-Auszeit fürs Team</option><option>Workshop „Kräfte gut einteilen“</option><option>Adventskalender fürs Team</option><option>Noch unsicher, bitte beraten</option></select></label>
+   <label>Wunschzeitraum<input name="zeitraum" placeholder="z. B. März 2027"></label>
+   <div class="actions"><button class="btn" type="button" data-weg="whatsapp">Per WhatsApp senden</button><button class="btn secondary" type="button" data-weg="mail">Per E-Mail senden</button></div>
+   <p class="mini" style="margin:8px 0 0">Deine Angaben werden nicht auf dieser Website gespeichert, sondern nur in deine WhatsApp- oder E-Mail-Nachricht an mich eingefügt.</p>
+  </form>
  </div>
 </div></section>
 
@@ -763,6 +775,9 @@ const GEDANKEN=[
   document.querySelectorAll('[data-bis]').forEach(el=>{if(heute>new Date(el.dataset.bis+'T23:59:59')) el.remove();});
 })();
 </script><script>
+document.querySelectorAll('#team-anfrage [data-weg]').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById('team-anfrage');if(!f.firma.value.trim()){f.firma.focus();f.firma.reportValidity();return;}
+const t='Hallo Andrea, ich interessiere mich für ein Angebot für unser Team.\n\nFirma: '+f.firma.value+'\nMitarbeitende: '+(f.anzahl.value||'–')+'\nInteresse: '+f.angebot.value+'\nWunschzeitraum: '+(f.zeitraum.value||'–')+'\n\nBitte melde dich bei mir.';
+location.href=b.dataset.weg==='whatsapp'?'https://wa.me/491708942976?text='+encodeURIComponent(t):'mailto:andrea@nielbock.de?subject='+encodeURIComponent('Anfrage für unser Team: '+f.firma.value)+'&body='+encodeURIComponent(t);}));
 document.getElementById('kostprobe-btn')?.addEventListener('click',function(){var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='autoplay';f.title='PMR-Übung mit Andrea';f.loading='lazy';this.replaceWith(f);});
 </script>
 </body></html>
