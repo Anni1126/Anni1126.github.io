@@ -45,6 +45,20 @@ h1 i{display:block;color:var(--rose);margin-top:.15em}
 .fade{animation:ein .35s ease}
 @keyframes ein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.balken i{transition:none}html{scroll-behavior:auto}}
+
+/* Anmeldung */
+.mail{margin:26px 0;padding:22px 20px;background:var(--white);border:1px solid var(--line);border-radius:18px}
+.mail h3{font:400 1.45rem/1.15 Georgia,serif;margin:0 0 8px}
+.mail p{margin:0 0 14px;color:var(--sub)}
+.mail label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 6px}
+.mail input[type=text],.mail input[type=email]{width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:1.05rem;color:var(--ink)}
+.mail input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.mail .ok{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:.92rem;color:var(--sub);font-weight:400}
+.mail .ok input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--rose)}
+.mail .btn{width:100%}
+.mail .meld{margin:12px 0 0;font-size:.95rem}
+.mail .meld.fehler{color:#9b2c2c}
+.mail .fertig{font-weight:600;color:var(--ink)}
 /* Ergebnis */
 .typ-label{display:inline-block;background:var(--rose-soft);color:var(--rose);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
 .erg h2{font-size:clamp(2rem,7vw,2.8rem);margin-bottom:18px}
@@ -192,6 +206,7 @@ function ergebnis(){
  let h='<span class="typ-label"></span><h2></h2>'+typ.text.map(()=>'<p></p>').join("");
  h+='<div class="verteilung"><h3>So verteilen sich deine Antworten</h3>'+["K","G","F","B"].map(k=>'<div class="zeile"><span>'+NAMEN[k]+'</span><span class="s"><i style="width:'+(z[k]*10)+'%"></i></span><b>'+z[k]+'</b></div>').join("")+'</div>';
  h+='<div class="empfehlung"><h3></h3><p class="et"></p><div class="knoepfe"></div></div>';
+ h+='<div class="mail" id="mail"><h3>Schick dir dein Ergebnis per E-Mail</h3><p>Ich schicke dir dein Ergebnis mit drei Übungen für deinen Alltag. Kostenlos, jederzeit abbestellbar.</p><form id="mf" novalidate><label for="mv">Vorname</label><input type="text" id="mv" name="VORNAME" autocomplete="given-name"/><label for="me">E-Mail-Adresse</label><input type="email" id="me" name="EMAIL" autocomplete="email" required/><label class="ok" for="mo"><input type="checkbox" id="mo" name="OPT_IN" value="1"/><span>Ja, ich möchte mein Ergebnis und gelegentlich Tipps von Andrea Nielbock per E-Mail bekommen. Die Einwilligung kann ich jederzeit widerrufen. Hinweise zum Datenschutz und zum Versand über Brevo stehen in der <a href="../datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"/><input type="hidden" name="locale" value="de"/><input type="hidden" name="html_type" value="simple"/><input type="hidden" name="STRESSTYP" id="st"/><button class="btn" type="submit">Ergebnis per E-Mail senden</button><p class="meld" id="meld" role="status"></p></form></div>';
  h+='<div class="ich"><img src="../kurse/qigong/portrait.jpg" alt="Andrea Nielbock"/><p><strong>Ich bin Andrea</strong>, Stressmanagement- und Entspannungstrainerin seit 2010. Selbstfürsorge war mein Gamechanger. Wenn du magst, begleite ich dich ein Stück auf deinem Weg.</p></div>';
  h+='<p class="firmen">Du erkennst darin dein ganzes Team wieder? <a href="../firmen/">Angebote für Firmen ansehen →</a></p>';
  h+='<button class="neu" type="button" id="neu">Stress-Check noch einmal machen</button>';
@@ -203,6 +218,20 @@ function ergebnis(){
  e.querySelector(".et").textContent=typ.empText;
  const k=e.querySelector(".knoepfe");
  typ.knoepfe.forEach(([t,u,sek])=>{const a=document.createElement("a");a.className="btn"+(sek?" sec":"");a.href=u;a.textContent=t;if(u.startsWith("http")){a.target="_blank";a.rel="noopener";}k.appendChild(a);});
+ $("st").value=reihe[0];
+ const live=/(^|\.)andrea\.nielbock\.de$/.test(location.hostname);
+ $("mf").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const m=$("meld"),f=ev.target;m.className="meld";
+  if(!/^\S+@\S+\.\S+$/.test($("me").value.trim())){m.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";m.classList.add("fehler");return;}
+  if(!$("mo").checked){m.textContent="Bitte setz das Häkchen, damit ich dir schreiben darf.";m.classList.add("fehler");return;}
+  if(!live){m.textContent="Vorschau: Hier wird noch nichts gesendet.";return;}
+  const b=f.querySelector("button");b.disabled=true;b.textContent="Wird gesendet …";
+  try{
+   await fetch("https://b044490d.sibforms.com/serve/MUIFAIO9tcgCgkKQ88w0wkH3VkDkXtpEBwOxTrSGBlbcoxCJK4e-_J2-7iYyXhrgzgAf4_sCq7WXMcUsGDkacBTLJGGHwSNq7QlI7Kq64SkNOuaD6GJH8wxp_BBh9aefHP0MivleMxrjRXBytlrYvx7WelrIOba95FuquKPKF2CW2YipEx_1hjFk99Et5y02rJ2a3gf1hY5Agw7p",{method:"POST",mode:"no-cors",body:new FormData(f)});
+   f.innerHTML='<p class="fertig">Fast geschafft! Du bekommst gleich eine E-Mail von mir. Bitte bestätige darin deine Anmeldung, danach schicke ich dir dein Ergebnis. Schau notfalls auch im Spam-Ordner nach.</p>';
+  }catch(x){b.disabled=false;b.textContent="Ergebnis per E-Mail senden";m.textContent="Das Senden hat gerade nicht geklappt. Bitte versuch es noch einmal.";m.classList.add("fehler");}
+ });
  $("neu").addEventListener("click",()=>{i=0;antw=[];zeige("start");});
  zeige("ergebnis");
 }
