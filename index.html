@@ -170,6 +170,10 @@ figcaption,.image-caption{font-size:.8rem;color:var(--sub);margin-top:8px}
 .card .bildplatz{aspect-ratio:16/10}
 .card .photo img{aspect-ratio:16/10;height:auto}
 .photo.wide img{aspect-ratio:3/2;height:auto}
+.media.duo{display:grid;gap:14px}
+.media{margin:18px 0 8px}
+#ueber .media,#firmen .media{margin:18px 0 8px}
+@media(min-width:820px){#balance .media,#klang .media{padding-right:44px}}
 .card .body{padding:22px 22px 26px}
 .card h3{margin-top:.35em}
 .card p{color:var(--sub)}
@@ -366,6 +370,7 @@ footer a{color:inherit;text-underline-offset:3px}
  <div>
   <span class="eyebrow">Tierisch entspannt: Kurse 2027</span>
   <h2>Nicht immer mehr. Sondern wieder mehr bei sich.</h2>
+  <div class="media duo"><figure class="photo wide"><img alt="PMR-Kurs: Teilnehmende liegen entspannt auf Matten, Andrea leitet die Übung an" src="img/pmr-kurs.jpg" loading="lazy" width="1200" height="675"/></figure><figure class="photo wide"><img alt="QiGong-Kurs: Andrea und die Gruppe üben ruhige, fließende Bewegungen" src="img/qigong-kurs.jpg" loading="lazy" width="1200" height="800"/></figure></div>
  </div>
  <div class="prose">
   <p class="lead">Wer viel Verantwortung trägt, verliert manchmal aus dem Blick, was er selbst braucht. Hier lernst du einfache Übungen, die du danach jeden Tag allein anwenden kannst.</p>
@@ -391,7 +396,7 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <!-- ===== Über Andrea ===== -->
 <section id="ueber"><div class="wrap two">
- <div><span class="eyebrow">Über Andrea</span><h2>Selbstfürsorge war mein Gamechanger.</h2></div>
+ <div><span class="eyebrow">Über Andrea</span><h2>Selbstfürsorge war mein Gamechanger.</h2><div class="media"><figure class="photo wide"><img alt="Andrea sitzt zwischen Klangschalen, im Hintergrund ein großer Gong" src="img/klang-andrea.jpg" loading="lazy" width="1200" height="800"/></figure></div></div>
  <div class="prose">
   <p class="lead">Lange habe ich überhaupt nicht auf mich geachtet. Ich bin ständig über meine Grenzen gegangen, war erschöpft und unachtsam und stand dauerhaft kurz vor dem Burnout.</p>
   <p>Dann sagte eine Freundin zu mir: Stell dich vor den Spiegel und sag dir ins Gesicht, dass du dich liebst. Ich habe mir an den Kopf gefasst: Was soll denn der Quatsch? Tage später habe ich trotzdem damit angefangen, obwohl ich es noch so albern fand.</p>
@@ -403,7 +408,7 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <!-- ===== Für Unternehmen (Wegweiser) ===== -->
 <section class="band" id="firmen"><div class="wrap two">
- <div><span class="eyebrow">Für Unternehmen</span><h2>Stress am Arbeitsplatz senken.</h2></div>
+ <div><span class="eyebrow">Für Unternehmen</span><h2>Stress am Arbeitsplatz senken.</h2><div class="media"><figure class="photo wide"><img alt="Andrea spricht als Speakerin vor Publikum" src="img/speaker-andrea.jpg" loading="lazy" width="1200" height="675"/></figure></div></div>
  <div class="prose"><p class="lead">Workshops und zertifizierte Kurse direkt bei euch im Betrieb.</p><p>Alle Pakete, Preise und die Anfrage findest du auf meiner Seite für Firmen.</p><div class="actions"><a class="btn" href="firmen/">Zur Seite für Firmen</a></div></div>
 </div></section>
 
