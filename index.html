@@ -383,7 +383,7 @@ footer a{color:inherit;text-underline-offset:3px}
    <span class="eyebrow">Probier es aus</span>
    <h3 style="margin:.2em 0 .3em">Eine kurze PMR-Übung mit mir</h3>
    <p class="mini" style="margin-top:0">Setz dich bequem hin und hör einfach zu. So klingt es auch im Kurs.</p>
-   <button class="btn secondary" type="button" id="kostprobe-btn" data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F780296740&amp;secret_token=s-QpKzhN46Mhb&amp;color=%239a7570&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false">▶ Übung anhören</button>
+   <button class="btn secondary" type="button" id="kostprobe-btn" data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F780296740&amp;secret_token=s-QpKzhN46Mhb&amp;color=%239a7570&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false">▶ Übung anhören</button>
    <p class="mini" style="margin:8px 0 0">Beim Abspielen wird der Player von SoundCloud geladen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
   </div>
   <div class="faq">
@@ -738,6 +738,6 @@ const GEDANKEN=[
 document.querySelectorAll('#team-anfrage [data-weg]').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById('team-anfrage');if(!f.firma.value.trim()){f.firma.focus();f.firma.reportValidity();return;}
 const t='Hallo Andrea, ich interessiere mich für ein Angebot für unser Team.\n\nFirma: '+f.firma.value+'\nMitarbeitende: '+(f.anzahl.value||'–')+'\nInteresse: '+f.angebot.value+'\nWunschzeitraum: '+(f.zeitraum.value||'–')+'\n\nBitte melde dich bei mir.';
 location.href=b.dataset.weg==='whatsapp'?'https://wa.me/491708942976?text='+encodeURIComponent(t):'mailto:andrea@nielbock.de?subject='+encodeURIComponent('Anfrage für unser Team: '+f.firma.value)+'&body='+encodeURIComponent(t);}));
-document.getElementById('kostprobe-btn')?.addEventListener('click',function(){var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='autoplay';f.title='PMR-Übung mit Andrea';f.loading='lazy';this.replaceWith(f);});
+document.getElementById('kostprobe-btn')?.addEventListener('click',function(){var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='autoplay; encrypted-media';f.title='PMR-Übung mit Andrea';f.loading='lazy';this.replaceWith(f);});
 </script>
 </body></html>
