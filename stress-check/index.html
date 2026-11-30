@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Stress-Check: Wo sitzt dein Stress? – Andrea Nielbock</title>
+<meta name="description" content="Zehn Momente aus dem Alltag, drei Minuten Zeit: Finde heraus, ob dein Stress im Körper, im Kopf oder im ständigen Funktionieren sitzt, und was dir hilft. Von Andrea Nielbock, Entspannungstrainerin seit 2010."/>
+<meta property="og:title" content="Stress-Check: Wo sitzt dein Stress?"/>
+<meta property="og:description" content="Zehn Momente aus dem Alltag. Drei Minuten. Danach weißt du, was dir guttut."/>
+<meta name="theme-color" content="#f7f3ed"/>
+<style>
+:root{--bg:#f7f3ed;--ink:#30302c;--sub:#5f5a53;--rose:#9a7570;--rose-soft:#e9dcd6;--sand:#ece4d9;--line:#d8d0c7;--dark:#333934;--white:#fbf8f4;--green:#2f6b4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(680px,100% - 40px);margin:0 auto}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{display:block;padding:16px 0;text-decoration:none}
+.brand b{display:block;font:400 1.35rem/1.1 Georgia,serif}
+.brand span{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);font-size:.95rem;margin-top:2px}
+.brand em{display:block;font:italic .9rem Georgia,serif;color:var(--sub);margin-top:2px}
+main{padding:34px 0 60px}
+h1,h2,.frage{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,8vw,3.3rem)}
+h1 i{display:block;color:var(--rose);margin-top:.15em}
+.intro{font-size:1.1rem;color:var(--sub);margin:22px 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border:0;border-radius:999px;background:var(--dark);color:#fff;font:600 1.05rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,.antwort:focus-visible,.zurueck:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.fakten{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--sub);font-size:.92rem}
+.fakten li::before{content:"✓ ";color:var(--rose);font-weight:700}
+.bild{margin:30px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--sand)}
+.bild img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+/* Fragen */
+.stand{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:.95rem}
+.balken{height:6px;border-radius:6px;background:var(--sand);margin:10px 0 30px;overflow:hidden}
+.balken i{display:block;height:100%;width:10%;background:var(--rose);border-radius:6px;transition:width .35s ease}
+.szene{font-weight:700;font-size:1.25rem;line-height:1.35;margin:0 0 14px}
+.frage{font-size:clamp(1.6rem,6vw,2.1rem);color:var(--rose);margin-bottom:26px}
+.antworten{display:grid;gap:12px}
+.antwort{width:100%;text-align:left;padding:18px 20px;border:1.5px solid var(--line);border-radius:16px;background:var(--white);color:var(--ink);font:inherit;font-size:1.05rem;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.antwort:hover{border-color:var(--rose);background:#fff}
+.antwort.gewaehlt{border-color:var(--rose);background:var(--rose-soft)}
+.zurueck{margin:26px auto 0;display:flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub);font:inherit;cursor:pointer}
+.zurueck[hidden]{display:none}
+.fade{animation:ein .35s ease}
+@keyframes ein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.balken i{transition:none}html{scroll-behavior:auto}}
+/* Ergebnis */
+.typ-label{display:inline-block;background:var(--rose-soft);color:var(--rose);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.erg h2{font-size:clamp(2rem,7vw,2.8rem);margin-bottom:18px}
+.erg p{margin:0 0 14px}
+.verteilung{margin:26px 0;padding:18px 20px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.verteilung h3{margin:0 0 12px;font-size:.95rem;color:var(--sub);font-weight:600}
+.zeile{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+.zeile .s{height:10px;background:var(--sand);border-radius:10px;overflow:hidden}
+.zeile .s i{display:block;height:100%;background:var(--rose);border-radius:10px}
+.zeile b{text-align:right;font-weight:600}
+.empfehlung{margin:26px 0;padding:22px 20px;background:var(--dark);color:#fff;border-radius:18px}
+.empfehlung h3{font:400 1.5rem/1.15 Georgia,serif;margin:0 0 10px}
+.empfehlung p{color:#e8e2da}
+.empfehlung .btn{background:#fff;color:var(--dark);margin-top:6px}
+.empfehlung .btn.sec{background:transparent;color:#fff;border-color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.ich{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;margin:26px 0;padding-top:22px;border-top:1px solid var(--line)}
+.ich img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.ich p{margin:0;font-size:.95rem;color:var(--sub)}
+.firmen{margin:20px 0 0;padding:16px 18px;border-left:3px solid var(--rose);background:var(--white);font-size:.95rem}
+.neu{margin-top:18px;background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+.hinweis{margin-top:44px;font-size:.82rem;color:var(--sub);line-height:1.5}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:.85rem;color:var(--sub);text-align:center}
+@media(max-width:420px){.btn{width:100%}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="../"><b>Andrea Nielbock</b><span>tierisch erfolgreich</span><em>weil Erfolg mit Ruhe beginnt</em></a></div></header>
+<main><div class="wrap" id="app">
+
+<section id="start" class="fade">
+ <h1>Du sagst nicht „Ich bin gestresst“. <i>Du sagst: „Ist halt gerade viel.“</i></h1>
+ <p class="intro">Zehn Momente aus dem Alltag. Antworte aus dem Bauch heraus, nicht aus dem Kopf. Danach weißt du, wo dein Stress sitzt und was dir wirklich guttut.</p>
+ <button class="btn" type="button" id="los">Stress-Check starten <span aria-hidden="true">→</span></button>
+ <ul class="fakten"><li>dauert etwa 3 Minuten</li><li>kostenlos, ohne Anmeldung</li><li>seit 2010 Entspannungstrainerin</li></ul>
+ <figure class="bild"><img src="../img/offen-am-meer.jpg" alt="Andrea Nielbock steht am Wasser und breitet die Arme aus"/></figure>
+</section>
+
+<section id="quiz" hidden>
+ <div class="stand"><span id="zaehler">Moment 1 von 10</span></div>
+ <div class="balken" aria-hidden="true"><i id="fortschritt"></i></div>
+ <div id="frage-box"></div>
+ <button class="zurueck" type="button" id="zurueck" hidden><span aria-hidden="true">‹</span> Zurück</button>
+</section>
+
+<section id="ergebnis" class="erg" hidden></section>
+
+<p class="hinweis"><strong>Bitte beachten:</strong> Der Stress-Check ist ein Impuls zur Selbstreflexion. Er ersetzt keine ärztliche oder psychotherapeutische Diagnose. Wenn du dich über längere Zeit erschöpft fühlst, sprich bitte mit deiner Ärztin oder deinem Arzt. Deine Antworten bleiben auf deinem Gerät und werden nicht gespeichert oder übertragen.</p>
+</div></main>
+<footer><div class="wrap"><a href="../">Startseite</a> · <a href="../#impressum">Impressum</a> · <a href="../#datenschutz">Datenschutz</a></div></footer>
+
+<script>
+{
+const FRAGEN=[
+ {s:"Montagmorgen. Das Postfach quillt über, das Telefon klingelt schon.",f:"Was passiert bei dir als Erstes?",a:[
+  ["K","Meine Schultern wandern Richtung Ohren."],
+  ["G","Im Kopf sortiere ich schon die ganze Woche durch."],
+  ["F","Ich lege einfach los. Pause mache ich später."],
+  ["B","Erst mal ein Kaffee. Dann der Reihe nach."]]},
+ {s:"Abends im Bett. Eigentlich bist du hundemüde.",f:"Und dann?",a:[
+  ["G","Das Kopfkino geht los: Was habe ich vergessen?"],
+  ["K","Jetzt merke ich erst, wie verspannt ich bin."],
+  ["F","Ich schaue noch schnell aufs Handy, ob etwas Wichtiges kam."],
+  ["B","Ich schlafe meistens ziemlich schnell ein."]]},
+ {s:"Jemand fragt, ob du noch eine Aufgabe übernehmen kannst.",f:"Was ist dein erster Impuls?",a:[
+  ["F","Klar. Irgendwie geht das schon."],
+  ["G","Ich rechne sofort durch, wo ich das noch unterbringe."],
+  ["K","Mein Bauch zieht sich zusammen. Ich sage trotzdem ja."],
+  ["B","Ich sage ehrlich, ob es gerade passt."]]},
+ {s:"Du hast endlich einen freien Nachmittag.",f:"Wie fühlt sich das an?",a:[
+  ["K","Wie gerädert. Als würde jetzt alles nachkommen."],
+  ["F","Gut. Dann schaffe ich endlich das Liegengebliebene."],
+  ["G","Schwierig. Die To-do-Liste läuft im Hintergrund weiter."],
+  ["B","Herrlich. Ich mache etwas, das mir guttut."]]},
+ {s:"Stau auf dem Weg zum Termin. Die Zeit wird knapp.",f:"Was machst du?",a:[
+  ["G","Ich spiele durch, was jetzt alles schiefgehen kann."],
+  ["K","Ich umklammere das Lenkrad und atme flach."],
+  ["B","Ändern kann ich es eh nicht. Musik an."],
+  ["F","Ich telefoniere schon mal und arbeite von unterwegs."]]},
+ {s:"Eine Freundin sagt: „Du siehst müde aus.“",f:"Was denkst du?",a:[
+  ["K","Stimmt. Nacken und Rücken melden sich seit Tagen."],
+  ["F","Ach, geht schon. Ist halt gerade viel."],
+  ["B","Danke für den Hinweis. Ich gönne mir eine Pause."],
+  ["G","Das beschäftigt mich noch den ganzen Abend."]]},
+ {s:"Ein Wochenende ganz ohne Termine liegt vor dir.",f:"Was passiert?",a:[
+  ["F","Endlich Zeit für Haushalt, Einkauf und Papierkram."],
+  ["K","Prompt kommen Kopfschmerzen oder eine Erkältung."],
+  ["G","Am Freitagabend plane ich schon die nächste Woche."],
+  ["B","Ich lasse den Tag einfach auf mich zukommen."]]},
+ {s:"In einem Gespräch wird es plötzlich laut.",f:"Wie reagierst du?",a:[
+  ["K","Mein Herz klopft, ich werde ganz steif."],
+  ["G","Stunden später gehe ich das Gespräch immer noch durch."],
+  ["F","Ich bleibe sachlich und sorge dafür, dass es weitergeht."],
+  ["B","Ich atme durch und sage, was mir wichtig ist."]]},
+ {s:"Jemand rät dir: „Tu dir doch mal etwas Gutes.“",f:"Dein erster Gedanke?",a:[
+  ["G","Gute Idee. Aber wann denn bitte?"],
+  ["F","Mache ich, wenn alles erledigt ist."],
+  ["K","Eine Massage wäre schön. Mein Körper schreit danach."],
+  ["B","Mache ich regelmäßig. Das gehört für mich dazu."]]},
+ {s:"Du denkst an die letzten vier Wochen zurück.",f:"Was bleibt hängen?",a:[
+  ["F","Ich habe vor allem funktioniert."],
+  ["B","Trotz allem hatte ich genug Momente für mich."],
+  ["K","Verspannungen und das Gefühl, ausgelaugt zu sein."],
+  ["G","Mein Kopf war eigentlich nie richtig still."]]}
+];
+const TYPEN={
+ K:{label:"Dein Stress sitzt im Körper",titel:"Dein Körper sagt es dir zuerst.",
+  text:["Schultern, Nacken, Kiefer, Bauch: Bei dir zeigt sich Stress vor allem körperlich. Oft merkst du es erst, wenn es schon wehtut.","Die gute Nachricht: Genau dort kannst du ansetzen. Wer lernt, Anspannung im Körper bewusst zu spüren, kann sie auch wieder loslassen."],
+  emp:"Progressive Muskelentspannung (PMR)",empText:"Du spannst einzelne Muskelgruppen kurz an und lässt sie wieder los, im Sitzen oder Liegen. So lernt dein Körper den Unterschied zwischen Anspannung und Entspannung. Ideal für Einsteiger.",
+  knoepfe:[["Zum PMR-Kurs ab 9. Februar","../kurse/pmr/"],["Erst mal reinhören","../#kostprobe",1]]},
+ G:{label:"Dein Stress sitzt im Kopf",titel:"Dein Kopf hat keinen Feierabend.",
+  text:["Bei dir dreht sich das Gedankenkarussell: planen, durchspielen, grübeln. Auch wenn der Körper Pause hat, arbeitet der Kopf weiter.","Mit noch mehr Nachdenken kommst du da selten raus. Was hilft, ist etwas, das deine Aufmerksamkeit sanft vom Kopf in den Körper holt."],
+  emp:"QiGong",empText:"Ruhige, fließende Bewegungen im Einklang mit dem Atem. Der Kopf bekommt etwas zu tun, das ihn nicht anstrengt, und wird dabei still. Keine Vorkenntnisse nötig.",
+  knoepfe:[["Zum QiGong-Kurs ab 9. Februar","../kurse/qigong/"],["Fragen? Schreib mir","https://wa.me/491708942976",1]]},
+ F:{label:"Du funktionierst",titel:"Du hältst alles am Laufen. Nur dich selbst nicht.",
+  text:["Du bist zuverlässig, belastbar und für alle da. Eigene Pausen kommen bei dir „später“, und später kommt oft nie.","Ich kenne das gut. Ich bin selbst lange ständig über meine Grenzen gegangen, bis ich gelernt habe: Selbstfürsorge ist kein Luxus. Sie ist die Voraussetzung dafür, dass du auf Dauer gut funktionierst."],
+  emp:"Feste Zeit nur für dich",empText:"Ein Kurs mit festem Termin ist für dich ideal: einmal pro Woche 90 Minuten, die nur dir gehören und die du nicht wegverhandeln kannst. Ob PMR oder QiGong, entscheide nach Gefühl. Viele Krankenkassen bezuschussen beide Kurse.",
+  knoepfe:[["Kurse ansehen","../kurse/"],["Lieber erst reden? Schreib mir","https://wa.me/491708942976",1]]},
+ B:{label:"Du bist gut in Balance",titel:"Du hast deine Ruhe gefunden. Schön!",
+  text:["Auch wenn viel los ist, findest du immer wieder zu dir zurück. Du nimmst Warnsignale ernst und gönnst dir Pausen.","Damit das so bleibt, brauchst du keine Reparatur, sondern Pflege: kleine Auszeiten, die dir guttun."],
+  emp:"Klang und Stille in der Einhornhöhle",empText:"Eine Klangmeditation mit Gong und Klangschalen tief im Berg, ein besonderer Ort, um aufzutanken. Die nächsten Termine gibt es ab April/Mai.",
+  knoepfe:[["Termine zuerst erfahren","https://wa.me/491708942976?text=Hallo%20Andrea%2C%20bitte%20schick%20mir%20die%20Termine%20f%C3%BCr%20die%20Klangabende%20in%20der%20Einhornh%C3%B6hle."],["Zur Startseite","../",1]]}
+};
+const NAMEN={K:"Körper",G:"Kopf",F:"Funktionieren",B:"Balance"};
+const $=id=>document.getElementById(id);
+let i=0,antw=[];
+function zeige(id){for(const s of ["start","quiz","ergebnis"])$(s).hidden=s!==id;window.scrollTo({top:0,behavior:"smooth"});}
+function frage(){
+ const q=FRAGEN[i];
+ $("zaehler").textContent="Moment "+(i+1)+" von "+FRAGEN.length;
+ $("fortschritt").style.width=((i+1)/FRAGEN.length*100)+"%";
+ const box=$("frage-box");box.className="fade";void box.offsetWidth;
+ box.innerHTML='<p class="szene"></p><h2 class="frage"></h2><div class="antworten"></div>';
+ box.querySelector(".szene").textContent=q.s;
+ box.querySelector(".frage").textContent=q.f;
+ const ant=box.querySelector(".antworten");
+ q.a.forEach(([t,txt])=>{const b=document.createElement("button");b.type="button";b.className="antwort"+(antw[i]===t?" gewaehlt":"");b.textContent=txt;
+  b.addEventListener("click",()=>{antw[i]=t;b.classList.add("gewaehlt");setTimeout(()=>{if(i<FRAGEN.length-1){i++;frage();}else{ergebnis();}},220);});ant.appendChild(b);});
+ $("zurueck").hidden=i===0;
+}
+function ergebnis(){
+ const z={K:0,G:0,F:0,B:0};antw.forEach(t=>z[t]++);
+ const reihe=["F","K","G","B"].sort((a,b)=>z[b]-z[a]);
+ const typ=TYPEN[reihe[0]];
+ const e=$("ergebnis");e.className="erg fade";
+ let h='<span class="typ-label"></span><h2></h2>'+typ.text.map(()=>'<p></p>').join("");
+ h+='<div class="verteilung"><h3>So verteilen sich deine Antworten</h3>'+["K","G","F","B"].map(k=>'<div class="zeile"><span>'+NAMEN[k]+'</span><span class="s"><i style="width:'+(z[k]*10)+'%"></i></span><b>'+z[k]+'</b></div>').join("")+'</div>';
+ h+='<div class="empfehlung"><h3></h3><p class="et"></p><div class="knoepfe"></div></div>';
+ h+='<div class="ich"><img src="../kurse/qigong/portrait.jpg" alt="Andrea Nielbock"/><p><strong>Ich bin Andrea</strong>, Stressmanagement- und Entspannungstrainerin seit 2010. Selbstfürsorge war mein Gamechanger. Wenn du magst, begleite ich dich ein Stück auf deinem Weg.</p></div>';
+ h+='<p class="firmen">Du erkennst darin dein ganzes Team wieder? <a href="../firmen/">Angebote für Firmen ansehen →</a></p>';
+ h+='<button class="neu" type="button" id="neu">Stress-Check noch einmal machen</button>';
+ e.innerHTML=h;
+ e.querySelector(".typ-label").textContent=typ.label;
+ e.querySelector("h2").textContent=typ.titel;
+ e.querySelectorAll(":scope > p:not(.firmen)").forEach((p,n)=>p.textContent=typ.text[n]);
+ e.querySelector(".empfehlung h3").textContent="Was dir jetzt guttut: "+typ.emp;
+ e.querySelector(".et").textContent=typ.empText;
+ const k=e.querySelector(".knoepfe");
+ typ.knoepfe.forEach(([t,u,sek])=>{const a=document.createElement("a");a.className="btn"+(sek?" sec":"");a.href=u;a.textContent=t;if(u.startsWith("http")){a.target="_blank";a.rel="noopener";}k.appendChild(a);});
+ $("neu").addEventListener("click",()=>{i=0;antw=[];zeige("start");});
+ zeige("ergebnis");
+}
+$("los").addEventListener("click",()=>{i=0;antw=[];zeige("quiz");frage();});
+$("zurueck").addEventListener("click",()=>{if(i>0){i--;frage();}});
+}
+</script>
+</body></html>
