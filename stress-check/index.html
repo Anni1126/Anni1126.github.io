@@ -69,6 +69,15 @@ h1 i{display:block;color:var(--rose);margin-top:.15em}
 .zeile .s{height:10px;background:var(--sand);border-radius:10px;overflow:hidden}
 .zeile .s i{display:block;height:100%;background:var(--rose);border-radius:10px}
 .zeile b{text-align:right;font-weight:600}
+.erk,.uebungen,.woche{margin:26px 0}
+.erk h3,.uebungen h3,.woche h3{font:400 1.5rem/1.15 Georgia,serif;margin:0 0 12px}
+.erk ul{margin:0;padding-left:1.2em}.erk li{margin:0 0 8px}
+.uebungen ol{margin:0;padding:0;list-style:none;counter-reset:u;display:grid;gap:12px}
+.uebungen li{counter-increment:u;padding:16px 18px 16px 52px;background:var(--white);border:1px solid var(--line);border-radius:16px;position:relative}
+.uebungen li::before{content:counter(u);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font:600 .85rem/26px system-ui,sans-serif;text-align:center}
+.uebungen li strong{display:block;margin-bottom:4px}.uebungen li span{display:block;color:var(--sub);font-size:.97rem}
+.woche{padding:18px 20px;background:var(--dark);color:#fff;border-radius:18px}.woche h3{color:#fff}.woche p{color:#e8e2da;margin:0}
+.hinweis-g p{font-size:.85rem;color:var(--sub);margin:0}
 .empfehlung{margin:26px 0;padding:22px 20px;background:var(--dark);color:#fff;border-radius:18px}
 .empfehlung h3{font:400 1.5rem/1.15 Georgia,serif;margin:0 0 10px}
 .empfehlung p{color:#e8e2da}
@@ -164,22 +173,130 @@ const FRAGEN=[
   ["G","Mein Kopf war eigentlich nie richtig still."]]}
 ];
 const TYPEN={
- K:{label:"Dein Stress sitzt im Körper",titel:"Dein Körper sagt es dir zuerst.",
-  text:["Schultern, Nacken, Kiefer, Bauch: Bei dir zeigt sich Stress vor allem körperlich. Oft merkst du es erst, wenn es schon wehtut.","Die gute Nachricht: Genau dort kannst du ansetzen. Wer lernt, Anspannung im Körper bewusst zu spüren, kann sie auch wieder loslassen."],
-  emp:"Progressive Muskelentspannung (PMR)",empText:"Du spannst einzelne Muskelgruppen kurz an und lässt sie wieder los, im Sitzen oder Liegen. So lernt dein Körper den Unterschied zwischen Anspannung und Entspannung. Ideal für Einsteiger.",
-  knoepfe:[["Zum PMR-Kurs ab 9. Februar","../kurse/pmr/"],["Erst mal reinhören","../#kostprobe",1]]},
- G:{label:"Dein Stress sitzt im Kopf",titel:"Dein Kopf hat keinen Feierabend.",
-  text:["Bei dir dreht sich das Gedankenkarussell: planen, durchspielen, grübeln. Auch wenn der Körper Pause hat, arbeitet der Kopf weiter.","Mit noch mehr Nachdenken kommst du da selten raus. Was hilft, ist etwas, das deine Aufmerksamkeit sanft vom Kopf in den Körper holt."],
-  emp:"QiGong",empText:"Ruhige, fließende Bewegungen im Einklang mit dem Atem. Der Kopf bekommt etwas zu tun, das ihn nicht anstrengt, und wird dabei still. Keine Vorkenntnisse nötig.",
-  knoepfe:[["Zum QiGong-Kurs ab 9. Februar","../kurse/qigong/"],["Fragen? Schreib mir","https://wa.me/491708942976",1]]},
- F:{label:"Du funktionierst",titel:"Du hältst alles am Laufen. Nur dich selbst nicht.",
-  text:["Du bist zuverlässig, belastbar und für alle da. Eigene Pausen kommen bei dir „später“, und später kommt oft nie.","Ich kenne das gut. Ich bin selbst lange ständig über meine Grenzen gegangen, bis ich gelernt habe: Selbstfürsorge ist kein Luxus. Sie ist die Voraussetzung dafür, dass du auf Dauer gut funktionierst."],
-  emp:"Feste Zeit nur für dich",empText:"Ein Kurs mit festem Termin ist für dich ideal: einmal pro Woche 90 Minuten, die nur dir gehören und die du nicht wegverhandeln kannst. Ob PMR oder QiGong, entscheide nach Gefühl. Viele Krankenkassen bezuschussen beide Kurse.",
-  knoepfe:[["Kurse ansehen","../kurse/"],["Lieber erst reden? Schreib mir","https://wa.me/491708942976",1]]},
- B:{label:"Du bist gut in Balance",titel:"Du hast deine Ruhe gefunden. Schön!",
-  text:["Auch wenn viel los ist, findest du immer wieder zu dir zurück. Du nimmst Warnsignale ernst und gönnst dir Pausen.","Damit das so bleibt, brauchst du keine Reparatur, sondern Pflege: kleine Auszeiten, die dir guttun."],
-  emp:"Klang und Stille in der Einhornhöhle",empText:"Eine Klangmeditation mit Gong und Klangschalen tief im Berg, ein besonderer Ort, um aufzutanken. Die nächsten Termine gibt es ab April/Mai.",
-  knoepfe:[["Termine zuerst erfahren","https://wa.me/491708942976?text=Hallo%20Andrea%2C%20bitte%20schick%20mir%20die%20Termine%20f%C3%BCr%20die%20Klangabende%20in%20der%20Einhornh%C3%B6hle."],["Zur Startseite","../",1]]}
+ "K": {
+  "label": "Dein Stress sitzt im Körper",
+  "titel": "Dein Körper sagt es dir zuerst.",
+  "text": [
+   "Schultern, Nacken, Kiefer, Bauch: Bei dir zeigt sich Stress vor allem im Körper. Oft merkst du es erst, wenn es schon wehtut.",
+   "Das hat einen Grund: Unter Stress bereitet sich dein Körper auf Kampf oder Flucht vor. Die Muskeln spannen sich an, der Atem wird flacher, das Herz schlägt schneller. Ist der Stress vorbei, bleibt die Spannung oft trotzdem, besonders wenn der nächste Stress schon wartet.",
+   "Die gute Nachricht: Genau dort kannst du ansetzen. Wer Anspannung bewusst spürt, kann sie auch wieder loslassen."
+  ],
+  "erkTitel": "So erkennst du es",
+  "erk": [
+   "Verspannte Schultern und Nacken, oft schon am Morgen",
+   "Zusammengebissene Zähne oder ein harter Kiefer",
+   "Flacher Atem, manchmal hältst du ihn unbemerkt an",
+   "Kopfschmerzen, Rückenschmerzen oder Magendrücken in stressigen Phasen"
+  ],
+  "ueb": [
+   [
+    "Die lange Ausatmung (2 Minuten)",
+    "Atme durch die Nase ein und zähle dabei bis 4. Atme durch den Mund langsam aus und zähle bis 6. Eine längere Ausatmung signalisiert deinem Körper, dass er herunterfahren darf. Wiederhole das 10 Mal."
+   ],
+   [
+    "Schultern bewusst loslassen (1 Minute)",
+    "Zieh beim Einatmen beide Schultern fest Richtung Ohren und halte die Spannung 5 Sekunden. Lass sie beim Ausatmen mit einem Seufzer fallen. Spür 3 Atemzüge lang nach. So lernst du den Unterschied zwischen Anspannung und Loslassen."
+   ],
+   [
+    "Kiefer lockern (30 Sekunden)",
+    "Lege die Zungenspitze hinter die oberen Schneidezähne und lass die Zähne sich nicht berühren. Der Kiefer wird weich, oft entspannt sich dabei auch der Nacken."
+   ]
+  ],
+  "woche": "Stell dir diese Woche dreimal täglich einen Wecker, zum Beispiel um 10, 14 und 18 Uhr. Wenn er klingelt, frag dich: Wo spüre ich gerade Spannung? Mach dann eine der drei Übungen. Es geht nicht ums Perfekte, sondern darum, Spannung früher zu bemerken."
+ },
+ "G": {
+  "label": "Dein Stress sitzt im Kopf",
+  "titel": "Dein Kopf hat keinen Feierabend.",
+  "text": [
+   "Bei dir dreht sich das Gedankenkarussell: planen, durchspielen, grübeln. Auch wenn der Körper Pause hat, arbeitet der Kopf weiter.",
+   "Grübeln fühlt sich an wie Problemlösen, bringt aber oft nur dieselben Gedanken immer wieder hervor. Der Kopf hält fest, solange etwas ungeklärt wirkt. Das Ergebnis: Du bist müde, kannst aber nicht abschalten.",
+   "Mit noch mehr Nachdenken kommst du da selten raus. Was hilft, ist, die Aufmerksamkeit sanft aus dem Kopf in den Körper und in den Moment zu holen."
+  ],
+  "erkTitel": "So erkennst du es",
+  "erk": [
+   "Einschlafen oder Durchschlafen fällt schwer, weil die Gedanken kreisen",
+   "Du spielst Gespräche und Situationen immer wieder im Kopf durch",
+   "Auch in freier Zeit denkst du an Aufgaben und planst voraus",
+   "Abschalten und Gelassenheit fallen schwer, obwohl du eigentlich Pause hast"
+  ],
+  "ueb": [
+   [
+    "Gedanken aufschreiben (5 Minuten)",
+    "Nimm Zettel und Stift und schreib alles auf, was dir durch den Kopf geht, ganz ungeordnet. Markiere dann nur eine Sache, die du als Nächstes tun kannst, und lass den Rest auf dem Papier. Was aufgeschrieben ist, muss der Kopf nicht mehr festhalten."
+   ],
+   [
+    "5-4-3-2-1 (2 Minuten)",
+    "Benenne in Gedanken 5 Dinge, die du siehst, 4, die du hörst, 3, die du spürst (zum Beispiel Füße am Boden, Stuhl im Rücken), 2, die du riechst, und 1, das du schmeckst. Das holt dich in den Moment zurück."
+   ],
+   [
+    "Feste Grübelzeit (10 Minuten)",
+    "Lege dir eine feste Zeit am Nachmittag fest, in der du bewusst grübeln und planen darfst. Taucht ein Gedanke später auf, sag dir: Dafür habe ich meine Zeit. Notiere ihn kurz und gib ihn ab."
+   ]
+  ],
+  "woche": "Probiere diese Woche eine Abendroutine aus: Das Handy 30 Minuten vor dem Schlafen weglegen, die Gedanken des Tages kurz aufschreiben und im Bett 10 ruhige Atemzüge machen. Nach ein paar Abenden merkt dein Kopf: Jetzt ist Feierabend."
+ },
+ "F": {
+  "label": "Du funktionierst",
+  "titel": "Du hältst alles am Laufen. Nur dich selbst nicht.",
+  "text": [
+   "Du bist zuverlässig, belastbar und für alle da. Eigene Pausen kommen bei dir „später“, und später kommt oft nie.",
+   "Funktionieren fühlt sich lange gut an, weil du viel erledigt bekommst. Der Preis: Du spürst deine eigenen Signale kaum noch. Der Körper meldet sich irgendwann trotzdem, oft durch Erschöpfung, häufige Infekte oder Gereiztheit.",
+   "Ich kenne das gut. Ich bin selbst lange ständig über meine Grenzen gegangen, bis ich gelernt habe: Selbstfürsorge ist kein Luxus. Sie ist die Voraussetzung dafür, dass du auf Dauer gut funktionierst."
+  ],
+  "erkTitel": "So erkennst du es",
+  "erk": [
+   "Pausen fallen aus, weil „erst noch das Eine“ fertig werden muss",
+   "Du sagst oft ja, obwohl du eigentlich nicht mehr kannst",
+   "Freie Zeit füllst du sofort mit Erledigungen",
+   "Du merkst erst am Wochenende oder im Urlaub, wie erschöpft du bist"
+  ],
+  "ueb": [
+   [
+    "Die 3-Minuten-Pause",
+    "Stell dir einmal am Vormittag und einmal am Nachmittag einen Wecker. Steh auf, trink ein Glas Wasser, schau aus dem Fenster und atme 5 Mal tief aus. Mehr nicht. Eine kurze Pause, die du wirklich machst, ist mehr wert als eine lange, die ausfällt."
+   ],
+   [
+    "Die Stopp-Frage",
+    "Bevor du zusagst, frag dich: Was lasse ich dafür weg? Erlaube dir die Antwort: Ich melde mich in einer Stunde. Dieser Aufschub gibt dir Raum, ehrlich zu entscheiden."
+   ],
+   [
+    "Der Abend-Check (1 Minute)",
+    "Frag dich abends: Wie geht es mir gerade, auf einer Skala von 1 bis 10? Was hätte heute 5 Prozent mehr gutgetan? Schreib die Antwort in einem Satz auf."
+   ]
+  ],
+  "woche": "Trag diese Woche einen festen Termin nur für dich in deinen Kalender ein, 30 Minuten, und behandle ihn wie einen Kundentermin. Was du in der Zeit tust, ist egal, solange es nichts ist, das du abhaken kannst."
+ },
+ "B": {
+  "label": "Du bist gut in Balance",
+  "titel": "Du hast deine Ruhe gefunden. Schön!",
+  "text": [
+   "Auch wenn viel los ist, findest du immer wieder zu dir zurück. Du nimmst Warnsignale ernst und gönnst dir Pausen.",
+   "Das ist keine Selbstverständlichkeit. Es heißt nicht, dass du keinen Stress hast, sondern dass du gut damit umgehst. Auch dann lohnt es sich, hinzuschauen, denn Stress kann sich schleichend aufbauen.",
+   "Damit das so bleibt, brauchst du keine Reparatur, sondern Pflege: kleine Auszeiten, die dir guttun."
+  ],
+  "erkTitel": "Das machst du schon richtig",
+  "erk": [
+   "Du merkst früh, wenn dir etwas zu viel wird",
+   "Du sagst ehrlich, ob etwas gerade passt",
+   "Du hast Dinge, die dir guttun, und tust sie auch",
+   "Du schläfst meist gut und erholst dich in deiner freien Zeit"
+  ],
+  "ueb": [
+   [
+    "Dein Frühwarnsystem",
+    "Schreib dir drei Signale auf, an denen du merkst, dass es dir zu viel wird, zum Beispiel unruhiger Schlaf oder Gereiztheit. Taucht eines davon auf, plane in den nächsten zwei Tagen bewusst Ruhe ein."
+   ],
+   [
+    "Eine tägliche Mini-Auszeit",
+    "Such dir eine feste Gewohnheit, die dir guttut: ein Spaziergang, ein Tee ohne Handy, fünf Minuten Stille. Feste Anker halten auch dann, wenn es stressig wird."
+   ],
+   [
+    "Ein guter Moment",
+    "Notiere abends einen Moment des Tages, der dir gutgetan hat. Das lenkt den Blick auf das, was dich trägt, und stärkt deine Kraftquellen."
+   ]
+  ],
+  "woche": "Plane diese Woche einen Abend ohne feste Verpflichtung ein und lass dich überraschen, wonach dir ist. Gerade wer gut in Balance ist, vergisst manchmal, Erholung fest einzuplanen."
+ }
 };
 const NAMEN={K:"Körper",G:"Kopf",F:"Funktionieren",B:"Balance"};
 const $=id=>document.getElementById(id);
@@ -204,20 +321,21 @@ function ergebnis(){
  const typ=TYPEN[reihe[0]];
  const e=$("ergebnis");e.className="erg fade";
  let h='<span class="typ-label"></span><h2></h2>'+typ.text.map(()=>'<p></p>').join("");
+ h+='<div class="erk"><h3></h3><ul></ul></div><div class="uebungen"><h3>Das kannst du heute ausprobieren</h3><ol></ol></div><div class="woche"><h3>Für die nächsten 7 Tage</h3><p></p></div>';
  h+='<div class="verteilung"><h3>So verteilen sich deine Antworten</h3>'+["K","G","F","B"].map(k=>'<div class="zeile"><span>'+NAMEN[k]+'</span><span class="s"><i style="width:'+(z[k]*10)+'%"></i></span><b>'+z[k]+'</b></div>').join("")+'</div>';
- h+='<div class="empfehlung"><h3></h3><p class="et"></p><div class="knoepfe"></div></div>';
- h+='<div class="mail" id="mail"><h3>Schick dir dein Ergebnis per E-Mail</h3><p>Ich schicke dir dein Ergebnis mit drei Übungen für deinen Alltag. Kostenlos, jederzeit abbestellbar.</p><form id="mf" novalidate><label for="mv">Vorname</label><input type="text" id="mv" name="VORNAME" autocomplete="given-name"/><label for="me">E-Mail-Adresse</label><input type="email" id="me" name="EMAIL" autocomplete="email" required/><label class="ok" for="mo"><input type="checkbox" id="mo" name="OPT_IN" value="1"/><span>Ja, ich möchte mein Ergebnis und gelegentlich Tipps von Andrea Nielbock per E-Mail bekommen. Die Einwilligung kann ich jederzeit widerrufen. Hinweise zum Datenschutz und zum Versand über Brevo stehen in der <a href="../#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"/><input type="hidden" name="locale" value="de"/><input type="hidden" name="html_type" value="simple"/><input type="hidden" name="STRESSTYP" id="st"/><button class="btn" type="submit">Ergebnis per E-Mail senden</button><p class="meld" id="meld" role="status"></p></form></div>';
- h+='<div class="ich"><img src="../kurse/qigong/portrait.jpg" alt="Andrea Nielbock"/><p><strong>Ich bin Andrea</strong>, Stressmanagement- und Entspannungstrainerin seit 2010. Selbstfürsorge war mein Gamechanger. Wenn du magst, begleite ich dich ein Stück auf deinem Weg.</p></div>';
+  h+='<div class="mail" id="mail"><h3>Schick dir dein Ergebnis per E-Mail</h3><p>Ich schicke dir dein Ergebnis mit drei Übungen für deinen Alltag. Kostenlos, jederzeit abbestellbar.</p><form id="mf" novalidate><label for="mv">Vorname</label><input type="text" id="mv" name="VORNAME" autocomplete="given-name"/><label for="me">E-Mail-Adresse</label><input type="email" id="me" name="EMAIL" autocomplete="email" required/><label class="ok" for="mo"><input type="checkbox" id="mo" name="OPT_IN" value="1"/><span>Ja, ich möchte mein Ergebnis und gelegentlich Tipps von Andrea Nielbock per E-Mail bekommen. Die Einwilligung kann ich jederzeit widerrufen. Hinweise zum Datenschutz und zum Versand über Brevo stehen in der <a href="../#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"/><input type="hidden" name="locale" value="de"/><input type="hidden" name="html_type" value="simple"/><input type="hidden" name="STRESSTYP" id="st"/><button class="btn" type="submit">Ergebnis per E-Mail senden</button><p class="meld" id="meld" role="status"></p></form></div>';
+ h+='<div class="ich"><img src="../kurse/qigong/portrait.jpg" alt="Andrea Nielbock"/><p><strong>Ich bin Andrea</strong>, Stressmanagement- und Entspannungstrainerin seit 2010. Selbstfürsorge war mein Gamechanger. Ich hoffe, die Impulse tun dir gut.</p></div>';
+ h+='<div class="hinweis-g"><p>Der Stress-Check ist ein Impuls zur Selbstreflexion, keine Diagnose. Wenn Beschwerden länger anhalten oder dich stark belasten, sprich bitte mit deiner Hausärztin oder deinem Hausarzt.</p></div>';
  h+='<p class="firmen">Du erkennst darin dein ganzes Team wieder? <a href="../firmen/">Angebote für Firmen ansehen →</a></p>';
  h+='<button class="neu" type="button" id="neu">Stress-Check noch einmal machen</button>';
  e.innerHTML=h;
  e.querySelector(".typ-label").textContent=typ.label;
  e.querySelector("h2").textContent=typ.titel;
  e.querySelectorAll(":scope > p:not(.firmen)").forEach((p,n)=>p.textContent=typ.text[n]);
- e.querySelector(".empfehlung h3").textContent="Was dir jetzt guttut: "+typ.emp;
- e.querySelector(".et").textContent=typ.empText;
- const k=e.querySelector(".knoepfe");
- typ.knoepfe.forEach(([t,u,sek])=>{const a=document.createElement("a");a.className="btn"+(sek?" sec":"");a.href=u;a.textContent=t;if(u.startsWith("http")){a.target="_blank";a.rel="noopener";}k.appendChild(a);});
+ e.querySelector(".erk h3").textContent=typ.erkTitel;
+ typ.erk.forEach(t=>{const li=document.createElement("li");li.textContent=t;e.querySelector(".erk ul").appendChild(li);});
+ typ.ueb.forEach(([t,x])=>{const li=document.createElement("li");const b=document.createElement("strong");b.textContent=t;const sp=document.createElement("span");sp.textContent=x;li.appendChild(b);li.appendChild(sp);e.querySelector(".uebungen ol").appendChild(li);});
+ e.querySelector(".woche p").textContent=typ.woche;
  $("st").value=reihe[0];
  const live=/(^|\.)andrea\.nielbock\.de$/.test(location.hostname);
  $("mf").addEventListener("submit",async ev=>{
