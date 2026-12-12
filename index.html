@@ -333,11 +333,41 @@ footer a{color:inherit;text-underline-offset:3px}
 }
 
 .brand .claim{display:block;font:italic 400 .95rem/1.2 Georgia,serif;color:var(--sub,#6b625c);margin-top:4px;letter-spacing:0}footer .brand .claim{color:#d9bdb6}
+
+/* Buch "Gesund von innen" (Neuerscheinung 12.12.2026) */
+.buch-band{background:linear-gradient(135deg,#2f5d45,#24492d);color:#fff;padding:22px 20px}
+.buch-band .wrap{display:flex;align-items:center;gap:18px;max-width:980px;margin:0 auto}
+.buch-band .cover{flex:0 0 auto;width:96px;transform:rotate(-4deg);animation:buch-wiegen 4s ease-in-out infinite;transform-origin:50% 90%}
+.buch-band .cover img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 8px 22px #0006;border:2px solid #fff}
+.buch-band .text{flex:1;min-width:0}
+.buch-band .neu{display:inline-block;background:#f2c14e;color:#24492d;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.buch-band h2{font-family:Georgia,serif;color:#fff;font-size:1.45rem;line-height:1.15;margin:.35em 0 .15em}
+.buch-band .unter{margin:0;font-size:.95rem;color:#e9efe9}
+.buch-band .punkte{display:none;margin:.6em 0 0;padding:0;list-style:none;font-size:.92rem;color:#e9efe9}.buch-band .punkte li{margin:.15em 0}
+.buch-btn{display:inline-block;margin-top:12px;background:#f2c14e;color:#24492d!important;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:40px;font-size:1rem;box-shadow:0 0 0 0 #f2c14eaa;animation:buch-puls 2.4s ease-in-out infinite}
+.buch-btn:hover,.buch-btn:focus-visible{background:#fff;animation-play-state:paused}
+@keyframes buch-puls{0%{transform:scale(1);box-shadow:0 0 0 0 #f2c14eaa}50%{transform:scale(1.05);box-shadow:0 0 0 12px #f2c14e00}100%{transform:scale(1);box-shadow:0 0 0 0 #f2c14e00}}
+@keyframes buch-wiegen{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+@media(min-width:820px){.buch-band{padding:30px 20px}.buch-band .cover{width:150px}.buch-band h2{font-size:2rem}.buch-band .punkte{display:block}.buch-btn{font-size:1.08rem;padding:15px 30px}}
+@media(prefers-reduced-motion:reduce){.buch-band .cover,.buch-btn{animation:none}}
+.nav a.nav-buch{color:#2f5d45;font-weight:700}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="#start"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch erfolgreich</small><em class="claim">weil Erfolg mit Ruhe beginnt</em></span></a><nav aria-label="Hauptnavigation"><details class="nav-advent" data-bis="2026-12-31"><summary>Advent ▾</summary><div><a href="adventskalender/">🌿 Durchatmen im Advent</a><a href="adventsnapf/">🐾 Adventsnapf für dich und deinen Hund</a></div></details><details class="nav-advent nav-kurse"><summary>Kurse 2027 ▾</summary><div><a href="kurse/">Alle Kurse</a><a href="kurse/pmr/">PMR</a><a href="kurse/qigong/">QiGong</a><a href="#klang">Klang &amp; Stille</a></div></details><a href="firmen/">Für Firmen</a><a href="#ernaehrung">Hund</a><a href="#kontakt">Kontakt</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#start"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch erfolgreich</small><em class="claim">weil Erfolg mit Ruhe beginnt</em></span></a><nav aria-label="Hauptnavigation"><details class="nav-advent" data-bis="2026-12-31"><summary>Advent ▾</summary><div><a href="adventskalender/">🌿 Durchatmen im Advent</a><a href="adventsnapf/">🐾 Adventsnapf für dich und deinen Hund</a></div></details><details class="nav-advent nav-kurse"><summary>Kurse 2027 ▾</summary><div><a href="kurse/">Alle Kurse</a><a href="kurse/pmr/">PMR</a><a href="kurse/qigong/">QiGong</a><a href="#klang">Klang &amp; Stille</a></div></details><a class="nav-buch" href="#buch">📖 Buch</a><a href="firmen/">Für Firmen</a><a href="#ernaehrung">Hund</a><a href="#kontakt">Kontakt</a></nav></div></header>
 
 <main id="start">
 <p class="advent-band" data-bis="2026-12-31">🎄 Adventskalender: <a href="adventskalender/">Durchatmen im Advent</a> · <a href="adventsnapf/">Für dich und deinen Hund</a></p>
+
+<!-- ===== Neues Buch ===== -->
+<section class="buch-band" id="buch" aria-label="Neues Buch: Gesund von innen"><div class="wrap">
+ <a class="cover" href="https://www.amazon.de/dp/B0HTG5S324" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/buch-gesund-von-innen.jpg" alt="" width="442" height="538" loading="eager"></a>
+ <div class="text">
+  <span class="neu">Neu · Jetzt erschienen</span>
+  <h2>Mein Buch: „Gesund von innen“</h2>
+  <p class="unter">Das große Workbook zu Gesundheit &amp; Ernährung deines Hundes.</p>
+  <ul class="punkte"><li>🐾 Deinen Hund genau beobachten und Signale früh erkennen</li><li>🐾 Warum Gesundheit so oft im Darm beginnt</li><li>🐾 Artgerecht füttern, mit vielen Arbeitsblättern zum Ausfüllen</li></ul>
+  <a class="buch-btn" href="https://www.amazon.de/dp/B0HTG5S324" target="_blank" rel="noopener">📖 Jetzt bei Amazon ansehen</a>
+ </div>
+</div></section>
 
 <!-- ===== Start ===== -->
 <div class="hero">
