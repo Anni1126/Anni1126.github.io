@@ -351,9 +351,20 @@ footer a{color:inherit;text-underline-offset:3px}
 @media(min-width:820px){.buch-band{padding:30px 20px}.buch-band .cover{width:150px}.buch-band h2{font-size:2rem}.buch-band .punkte{display:block}.buch-btn{font-size:1.08rem;padding:15px 30px}}
 @media(prefers-reduced-motion:reduce){.buch-band .cover,.buch-btn{animation:none}}
 .nav a.nav-buch{color:#2f5d45;font-weight:700}
+
+/* Weihnachtsgeschenk-Button für das Buch (schwebend, verschwindet nach data-bis) */
+.geschenk-btn{position:fixed;right:14px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;max-width:230px;padding:9px 14px 9px 10px;background:#b8333a;color:#fff!important;text-decoration:none;border-radius:40px;box-shadow:0 6px 18px #0005;font-size:.86rem;line-height:1.2;border:2px solid #f2c14e;animation:geschenk-wackeln 4s ease-in-out infinite;transform-origin:85% 100%}
+.geschenk-btn .g{font-size:1.6rem;line-height:1}
+.geschenk-btn b{display:block;font-size:.92rem}
+.geschenk-btn:hover,.geschenk-btn:focus-visible{background:#9e2a30;animation-play-state:paused}
+@keyframes geschenk-wackeln{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}82%{transform:rotate(-3deg)}86%{transform:rotate(2deg)}}
+@media(min-width:820px){.geschenk-btn{right:22px;bottom:22px;max-width:260px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.geschenk-btn{animation:none}}
+.buch-band .xmas{display:block;margin:.45em 0 0;color:#f2c14e;font-weight:700;font-size:.95rem}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#start"><img src="img/logo-herz.png" alt="" width="40" height="46"/><span>Andrea Nielbock<small>tierisch erfolgreich</small><em class="claim">weil Erfolg mit Ruhe beginnt</em></span></a><nav aria-label="Hauptnavigation"><details class="nav-advent nav-kurse"><summary>Kurse 2027 ▾</summary><div><a href="kurse/">Alle Kurse</a><a href="kurse/pmr/">PMR</a><a href="kurse/qigong/">QiGong</a><a href="#klang">Klang &amp; Stille</a></div></details><a class="nav-buch" href="#buch">📖 Buch</a><a href="firmen/">Für Firmen</a><a href="#ernaehrung">Hund</a><a href="#kontakt">Kontakt</a></nav></div></header>
 
+<a class="geschenk-btn" href="https://www.amazon.de/dp/B0HTG5S324" target="_blank" rel="noopener" data-bis="2026-12-24"><span class="g" aria-hidden="true">🎁</span><span><b>Geschenkidee</b>Mein Buch für Hundemenschen</span></a>
 <main id="start">
 
 <!-- ===== Neues Buch ===== -->
@@ -363,6 +374,7 @@ footer a{color:inherit;text-underline-offset:3px}
   <span class="neu">Neu · Jetzt erschienen</span>
   <h2>Mein Buch: „Gesund von innen“</h2>
   <p class="unter">Das große Workbook zu Gesundheit &amp; Ernährung deines Hundes.</p>
+  <span class="xmas" data-bis="2026-12-24">🎄 Das schöne Weihnachtsgeschenk für alle Hundemenschen</span>
   <ul class="punkte"><li>🐾 Deinen Hund genau beobachten und Signale früh erkennen</li><li>🐾 Warum Gesundheit so oft im Darm beginnt</li><li>🐾 Artgerecht füttern, mit vielen Arbeitsblättern zum Ausfüllen</li></ul>
   <a class="buch-btn" href="https://www.amazon.de/dp/B0HTG5S324" target="_blank" rel="noopener">📖 Jetzt bei Amazon ansehen</a>
  </div>
