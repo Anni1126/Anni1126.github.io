@@ -550,10 +550,10 @@ const DAYS = [
     why:"Abklopfen bringt Kreislauf und Aufmerksamkeit in Schwung. Ideal für das Nachmittagstief.",
     steps:["Klopf mit der lockeren Faust oder flachen Hand die Innenseite des linken Arms hinunter und die Außenseite wieder hinauf. Dann rechts.","Klopf sanft Brust und Bauch, dann mit dem Handrücken den unteren Rücken.","Klopf an den Außenseiten der Beine hinunter und an den Innenseiten hinauf.","Steh danach still und spüre das Kribbeln nach."],
     tip:"Ein guter Wechsel zwischen zwei Videokonferenzen, wenn die Kamera aus ist." },
-  { d:21, m:"acht", t:"Wintersonnenwende: drei gute Dinge", min:3, pos:"überall",
-    why:"Heute ist der kürzeste Tag des Jahres. Ab jetzt wird es heller. Ein guter Moment, um den Blick auf das Gelungene zu lenken.",
-    steps:["Atme dreimal länger aus als ein und komm an.","Erinnere dich an drei Dinge, die heute oder in dieser Woche gut waren. Auch kleine Dinge zählen.","Frag dich bei jedem: Was war mein Anteil daran?","Schreib die drei Dinge auf einen Zettel oder in dein Notizbuch."],
-    tip:"Wer das eine Woche lang abends macht, schläft oft ruhiger ein." },
+  { d:21, m:"acht", t:"Wintersonnenwende: drei gute Dinge", min:8, pos:"im Sitzen",
+    why:"Heute ist der kürzeste Tag des Jahres. Ab jetzt wird es jeden Tag ein kleines bisschen heller. Ein guter Moment, um den Blick auf das Licht in deinem Leben zu lenken: auf drei gute Dinge.",
+    steps:["Leg dir, wenn du magst, einen Zettel und einen Stift bereit. Setz dich bequem hin und atme dreimal länger aus als ein.","Stell dir eine einzelne Kerze an einem dunklen Winterabend vor. Klein, aber sie macht den Raum ein bisschen heller.","Erinnere dich an ein erstes gutes Ding aus den letzten Tagen, auch etwas ganz Kleines, und spür nach, wie es sich angefühlt hat.","Such dir ein zweites gutes Ding und frag dich: Was war mein Anteil daran?","Und ein drittes, vielleicht sogar diese paar Minuten, die du dir gerade schenkst.","Leg eine Hand aufs Herz: Es gibt Gutes in meinem Leben, auch in dieser dunklen Zeit.","Öffne die Augen und schreib deine drei guten Dinge mit ein paar Worten auf."],
+    tip:"Mach das diese Woche jeden Abend vor dem Schlafengehen. Viele schlafen damit ruhiger ein, weil der Kopf den Tag mit etwas Gutem abschließt." },
   { d:22, m:"pmr", t:"Spannung im Alltag erkennen", min:2, pos:"im Sitzen",
     why:"Fortgeschrittene PMR: Statt kräftig spannst du nur halb oder ganz leicht an. So schulst du dein Gespür für die feine Spannung des Alltags.",
     steps:["Ball die rechte Faust mit voller Kraft. Loslassen.","Jetzt nur mit halber Kraft. Loslassen.","Jetzt so leicht, dass man es von außen kaum sieht. Loslassen.","Prüf deine Schultern, deinen Kiefer und deine Stirn: Wo ist gerade so eine leise Spannung? Lass sie los."],
@@ -573,7 +573,7 @@ const AUDIO = ["8e75474ea1994ca785967b60bcaeefb9","62c60fdfcad84874a32499e8438d3
   "75e00e1bdbf54aacae384e96697c3009","4f9f78d0f43244ed996b5e261234fe91","1507066a8c0240a7839b6688381af0de","14f6fbcd40074a209552d72d2d100382","a0cf61c846da4b25bd61c9ed3fcd502c","d007a3ef76744450a7ae5865e7ae1b77",
   "c822937e91b840c5b4f38a155539c7ac","43fd139c0af54dbcbcbc950db43a99e7","7149cdf71af34a1ea310fe0efb4e5cb9","3c66868faa304002941d35c8959cdfd8","3c61acc2a89846c985c49baef80e1901","55fd6f680b2e44a99716bc3be5fa3991",
   "c47f8b2a6e3a4be99db83c2b73995ed2","f0dbb5fb41b24b76a04089903d7d0016","5cc15772241f4648a4c9681315a6ea1b","faa151cff4be492a9fca4ec10fe72363","430f43ffcf0d41d38c5ca714ac58e8aa","3261e3e554514da1b5454ef325a70abf"];
-const audioUrl = n => `audio/${String(n).padStart(2, "0")}.mp3?v=20261220`;
+const audioUrl = n => `audio/${String(n).padStart(2, "0")}.mp3?v=20261220b`;
 
 // Ein ruhiges Bild pro Woche: Kerze, Tannenzweig, Winternacht, Adventskranz
 const weekOf = n => n <= 7 ? 1 : n <= 14 ? 2 : n <= 21 ? 3 : 4;
