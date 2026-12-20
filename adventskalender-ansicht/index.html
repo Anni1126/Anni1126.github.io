@@ -466,7 +466,7 @@ const METHODS = {
 const AT_END = "Zurücknehmen: Arme fest anwinkeln und strecken, tief einatmen, Augen öffnen.";
 
 const DAYS = [
-  { d:1, m:"atem", t:"Drei Atemzüge zum Ankommen", min:2, pos:"im Sitzen",
+  { d:1, m:"atem", t:"Drei Atemzüge zum Ankommen", min:7, pos:"im Sitzen",
     why:"Bevor du irgendetwas veränderst, nimmst du wahr, wie du gerade atmest. Schon das bewusste Hinspüren bremst das innere Tempo.",
     steps:["Stelle beide Füße flach auf den Boden und lege die Hände auf die Oberschenkel.","Atme durch die Nase ein und spüre, wo sich dein Körper bewegt: Bauch, Flanken oder Brust.","Lass die Ausatmung ohne Druck durch den leicht geöffneten Mund ausströmen.","Wiederhole das dreimal und mache danach eine Minute einfach weiter, ohne den Atem zu steuern."],
     tip:"Koppel die drei Atemzüge an etwas, das du ohnehin täglich tust, zum Beispiel an das Hochfahren des Rechners." },
@@ -566,7 +566,7 @@ const DAYS = [
 
 // Tonspuren mit Andreas Stimme, liegen auf der eigenen Website (audio/01.mp3 ...)
 const AUDIO = [];
-const audioUrl = n => `audio/${String(n).padStart(2, "0")}.mp3`;
+const audioUrl = n => `audio/${String(n).padStart(2, "0")}.mp3?v=20261220g`;
 
 // Ein ruhiges Bild pro Woche: Kerze, Tannenzweig, Winternacht, Adventskranz
 const weekOf = n => n <= 7 ? 1 : n <= 14 ? 2 : n <= 21 ? 3 : 4;
