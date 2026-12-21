@@ -338,6 +338,25 @@ body { margin: 0; padding-left: var(--g-l); padding-right: var(--g-r); }
 .board .door .check { top: 14%; right: 18%; width: 22px; height: 22px; background: #b5651d; }
 .board .door.today { outline: 2px solid #b5651d; outline-offset: 4px; box-shadow: 0 0 0 5px rgba(181,101,29,.15), 0 6px 14px rgba(60,70,50,.18); }
 @media (max-width: 600px) { .scene::before { top: -30px; right: -30px; width: 110px; opacity: .55; } }
+
+/* Kursplan statt Türchen: vier Wochen als Karten, Tage als Zeilen */
+.board .calendar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .board .calendar { grid-template-columns: 1fr; } }
+.wkcard { background: rgba(255,255,255,.62); border: 1px solid rgba(29,42,36,.14); border-radius: 12px; padding: 14px 14px 10px; box-shadow: 0 6px 18px rgba(60,70,50,.10); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); min-width: 0; }
+.wkcard > header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 2px 4px 10px; }
+.wkcard .wk-no { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #8f5a22; }
+.wkcard h3 { font-size: 20px; margin: 0; flex: 1 1 auto; color: #1d2a24; }
+.wkcard .wk-cnt { font-size: 13px; color: #4a5d52; }
+.rows { display: grid; gap: 6px; }
+.dayrow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1px solid rgba(29,42,36,.12); background: rgba(255,255,255,.8); color: #1d2a24; border-radius: 10px; padding: 9px 12px; cursor: pointer; font: inherit; transition: background .2s ease, transform .2s ease; }
+.dayrow:hover { background: #fff; transform: translateX(2px); }
+.dayrow .rn { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--c); font-family: var(--f-display); font-size: 17px; line-height: 1; }
+.dayrow .rt { display: grid; gap: 1px; min-width: 0; }
+.dayrow .rt b { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.dayrow .rt small { font-size: 12.5px; color: #4a5d52; }
+.dayrow.done { background: rgba(201,220,192,.7); }
+.dayrow.done .rn { background: var(--c); color: #fff; font-size: 16px; }
+.dayrow.today { outline: 2px solid #b5651d; outline-offset: 2px; background: #fff; }
 </style>
 
 <div class="scene">
@@ -644,15 +663,27 @@ function render() {
   todayNum = (Array.from({ length: 24 }, (_, i) => i + 1).find(n => !done.has(n))) || 0;
   const cal = $("#calendar");
   cal.innerHTML = "";
-  ORDER.forEach(n => {
-    const day = DAYS[n - 1], m = METHODS[day.m];
-    const b = document.createElement("button");
-    b.className = "door" + (done.has(n) ? " done" : "") + (n === todayNum ? " today" : "");
-    b.disabled = !isOpen(n);
-    b.setAttribute("aria-label", isOpen(n) ? `Tag ${n}: ${day.t}, ${day.min} Minuten` : `Tag ${n}`);
-    b.innerHTML = `<span class="num">${n}</span><span class="check">✓</span><span class="meta"><i class="dot" style="--c:${m.c}"></i>${day.min} Min</span>`;
-    b.addEventListener("click", () => openDay(n));
-    cal.appendChild(b);
+  const WEEKS = [["Woche 1", "Ankommen und Atmen", 1, 7], ["Woche 2", "Den Körper lösen", 8, 14], ["Woche 3", "Wärme und Ruhe", 15, 21], ["Woche 4", "Mitnehmen", 22, 24]];
+  WEEKS.forEach(([wk, name, from, to]) => {
+    const sec = document.createElement("section");
+    sec.className = "wkcard";
+    const nDone = ORDER.filter(n => n >= from && n <= to && done.has(n)).length;
+    sec.innerHTML = `<header><span class="wk-no">${wk}</span><h3>${name}</h3><span class="wk-cnt">${nDone} von ${to - from + 1}</span></header>`;
+    const list = document.createElement("div");
+    list.className = "rows";
+    ORDER.filter(n => n >= from && n <= to).forEach(n => {
+      const day = DAYS[n - 1], m = METHODS[day.m];
+      const b = document.createElement("button");
+      b.className = "dayrow" + (done.has(n) ? " done" : "") + (n === todayNum ? " today" : "");
+      b.disabled = !isOpen(n);
+      b.style.setProperty("--c", m.c);
+      b.setAttribute("aria-label", `Tag ${n}: ${day.t}, ${day.min} Minuten`);
+      b.innerHTML = `<span class="rn">${done.has(n) ? "✓" : n}</span><span class="rt"><b>${day.t}</b><small>${m.name} · ${day.min} Min</small></span>`;
+      b.addEventListener("click", () => openDay(n));
+      list.appendChild(b);
+    });
+    sec.appendChild(list);
+    cal.appendChild(sec);
   });
   const endOpen = isOpen(24);
   $("#nextCheck").disabled = !endOpen;
