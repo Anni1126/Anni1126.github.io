@@ -303,6 +303,40 @@ body { margin: 0; padding-left: var(--g-l); padding-right: var(--g-r); }
 .next-card p { font-size: 15px; color: var(--muted); }
 .next-card .btn { justify-self: start; margin-top: 4px; text-decoration: none; }
 .next-card .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Ruhiger, jahreszeitenneutraler Kalender: Morgensonne, sanfte Hügel, Türchen als Kiesel */
+.scene { background: linear-gradient(180deg, #e6eee0 0%, #dde8d3 42%, #eee6cf 82%, #f3e4c8 100%); color: #1d2a24;
+  --fg: #1d2a24; --muted: #4a5d52; --line: rgba(29,42,36,.28); }
+.scene::before { content: ""; position: absolute; top: 28px; right: 6%; width: clamp(90px, 14vw, 170px); aspect-ratio: 1; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 40% 38%, #fff6d8 0%, #f6dc9a 62%, #efc873 100%); box-shadow: 0 0 60px 24px rgba(246,220,154,.45), 0 0 160px 70px rgba(246,220,154,.18); }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(160px, 24vw, 300px); z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 18% 118%, #b9cdae 0 52%, transparent 53%),
+    radial-gradient(110% 80% at 78% 125%, #a6bf9d 0 50%, transparent 51%),
+    radial-gradient(140% 70% at 50% 135%, #c9d6b8 0 55%, transparent 56%); opacity: .75; }
+.scene .eyebrow { color: #8f5a22; }
+.scene h1 { text-shadow: none; }
+.scene h1 em { color: #b5651d; }
+.scene .lede { color: #33443b; }
+.scene .legend { --m-atem: #3d7ea6; --m-pmr: #c07a1f; --m-at: #7a5a9e; --m-qi: #2f8a62; --m-acht: #b8566e; }
+.scene .switch input { accent-color: #b5651d; }
+.scene .check-cta { background: rgba(255,255,255,.6); color: #1d2a24; border: 1px solid rgba(29,42,36,.35); }
+.scene .check-cta:hover { background: rgba(255,255,255,.85); }
+.scene .progress, .scene .progress b { color: #1d2a24; }
+.board .calendar { gap: 14px; }
+.board .door { aspect-ratio: 1 / 1; border-radius: 48% 52% 50% 50% / 54% 46% 54% 46%; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 8px;
+  background: linear-gradient(160deg, #fbf7ea, #efe6d0); border: 1px solid rgba(143,127,93,.35); color: #2b3d33;
+  box-shadow: 0 6px 14px rgba(60,70,50,.18), inset 0 -4px 8px rgba(143,127,93,.14); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.board .calendar .door:nth-child(3n+1) { border-radius: 52% 48% 46% 54% / 48% 55% 45% 52%; }
+.board .calendar .door:nth-child(3n+2) { border-radius: 46% 54% 53% 47% / 55% 47% 53% 45%; }
+.board .calendar .door:nth-child(5n) { border-radius: 50% 50% 44% 56% / 50% 54% 46% 50%; }
+.board .door .num { background: none; box-shadow: none; width: auto; height: auto; color: #2b3d33; font-size: clamp(22px, 3.6vw, 34px); }
+.board .door .meta { align-self: center; background: rgba(255,255,255,.65); color: #2b3d33; box-shadow: none; }
+.board .door:hover:not(:disabled) { transform: translateY(-4px); background: linear-gradient(160deg, #fffdf5, #f4ecd6); }
+.board .door:disabled .num { background: none; }
+.board .door.done { background: linear-gradient(160deg, #c9dcc0, #aac49f); border: 1px solid rgba(70,110,70,.45); color: #1d2a24; }
+.board .door .check { top: 14%; right: 18%; width: 22px; height: 22px; background: #b5651d; }
+.board .door.today { outline: 2px solid #b5651d; outline-offset: 4px; box-shadow: 0 0 0 5px rgba(181,101,29,.15), 0 6px 14px rgba(60,70,50,.18); }
 </style>
 
 <div class="scene">
